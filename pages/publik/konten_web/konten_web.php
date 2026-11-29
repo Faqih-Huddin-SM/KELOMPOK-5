@@ -70,26 +70,26 @@ include __DIR__ . '/../../../includes/header.php';
                         <div class="kw-select-wrap">
                             <select id="kwHariMulai" name="hari_mulai" class="kw-select" aria-label="Hari buka mulai">
                                 <option value="">Pilih hari</option>
-                                <option value="Senin">Senin</option>
-                                <option value="Selasa">Selasa</option>
-                                <option value="Rabu">Rabu</option>
-                                <option value="Kamis">Kamis</option>
-                                <option value="Jumat">Jumat</option>
-                                <option value="Sabtu">Sabtu</option>
-                                <option value="Minggu">Minggu</option>
+                                <option value="1">Senin</option>
+                                <option value="2">Selasa</option>
+                                <option value="3">Rabu</option>
+                                <option value="4">Kamis</option>
+                                <option value="5">Jumat</option>
+                                <option value="6">Sabtu</option>
+                                <option value="7">Minggu</option>
                             </select>
                         </div>
                         <span class="kw-sep">sampai</span>
                         <div class="kw-select-wrap">
                             <select id="kwHariSelesai" name="hari_selesai" class="kw-select" aria-label="Hari buka selesai">
                                 <option value="">Pilih hari</option>
-                                <option value="Senin">Senin</option>
-                                <option value="Selasa">Selasa</option>
-                                <option value="Rabu">Rabu</option>
-                                <option value="Kamis">Kamis</option>
-                                <option value="Jumat">Jumat</option>
-                                <option value="Sabtu">Sabtu</option>
-                                <option value="Minggu">Minggu</option>
+                                <option value="1">Senin</option>
+                                <option value="2">Selasa</option>
+                                <option value="3">Rabu</option>
+                                <option value="4">Kamis</option>
+                                <option value="5">Jumat</option>
+                                <option value="6">Sabtu</option>
+                                <option value="7">Minggu</option>
                             </select>
                         </div>
                         <input
@@ -262,6 +262,6 @@ include __DIR__ . '/../../../includes/header.php';
 
 </div>
 
-<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=2"></script>
+<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=3"></script>
 
 <?php include __DIR__ . '/../../../includes/footer.php'; ?>
