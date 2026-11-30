@@ -939,7 +939,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrUbah) bannerErrUbah.hidden = false;
+                return;
+            }
 
             btnSimpanUbah.disabled = true;
             btnSimpanUbah.textContent = 'Menyimpan...';
