@@ -10588,6 +10588,8 @@ body.barber-modal-open {
     margin: 0 0 8px;
     font-size: 22px;
     line-height: 28px;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .barber-confirm .kataji-confirm-desc {
@@ -10596,6 +10598,8 @@ body.barber-modal-open {
     font-size: 13px;
     line-height: 20px;
     color: #6B6B6B;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .barber-confirm .kataji-confirm-box.has-icon .kataji-confirm-desc {

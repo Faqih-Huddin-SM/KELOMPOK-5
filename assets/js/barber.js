@@ -1045,12 +1045,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function konfirmasiToggle(barber, aktifBaru) {
         const namaBarber = barber.nama || 'barber ini';
+        const namaJudul = namaBarber.length > 40
+            ? namaBarber.substring(0, 40) + '...'
+            : namaBarber;
         const judul = aktifBaru
-            ? `Aktifkan akun ${namaBarber}?`
-            : `Nonaktifkan akun ${namaBarber}?`;
+            ? `Aktifkan akun ${namaJudul}?`
+            : `Nonaktifkan akun ${namaJudul}?`;
+        const namaPesan = namaBarber.length > 50
+            ? namaBarber.substring(0, 50) + '...'
+            : namaBarber;
         const pesan = aktifBaru
-            ? `${namaBarber} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
-            : `${namaBarber} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
+            ? `${namaPesan} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
+            : `${namaPesan} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
         const teksKonfirmasi = aktifBaru ? 'Ya, aktif' : 'Ya, Nonaktifkan';
 
         const setuju = await katajiKonfirmasi({
