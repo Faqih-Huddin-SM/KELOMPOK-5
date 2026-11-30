@@ -174,7 +174,7 @@ if (isset($_GET['both_empty'])) {
 </div>
 
 <script src="/KELOMPOK-5/assets/js/error-popup.js?v=1"></script>
-<script src="/KELOMPOK-5/assets/js/script.js?v=14"></script>
+<script src="/KELOMPOK-5/assets/js/script.js?v=15"></script>
 
 </body>
 </html>

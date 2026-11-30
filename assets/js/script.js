@@ -41,11 +41,12 @@ document.addEventListener('DOMContentLoaded', function () {
     `;
     document.body.appendChild(connectionModal);
 
+    const connectionTitle = connectionModal.querySelector('#connectionModalTitle');
     const connectionDescription = connectionModal.querySelector('#connectionModalDescription');
     const retryConnectionButton = connectionModal.querySelector('.connection-modal-retry');
     const closeConnectionButton = connectionModal.querySelector('.connection-modal-close');
     const networkConnection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    let connectionIssueActive = false;
+    let connectionIssueType = 'none';
     let previousFocusedElement = null;
 
     function isConnectionVerySlow() {
@@ -61,12 +62,20 @@ document.addEventListener('DOMContentLoaded', function () {
             || (Number.isFinite(downlink) && downlink > 0 && downlink <= 0.2);
     }
 
-    function showConnectionModal() {
+    function showConnectionModal(type) {
+        const isOffline = type === 'offline';
+        if (connectionTitle) {
+            connectionTitle.textContent = isOffline ? 'Tidak Ada Koneksi' : 'Koneksi Lambat';
+        }
+        if (connectionDescription) {
+            connectionDescription.textContent = isOffline
+                ? 'Halaman tidak dapat dimuat karena koneksi terputus. Periksa jaringan internet kamu, lalu coba lagi.'
+                : 'Koneksi internet kamu saat ini sangat lambat. Beberapa data mungkin membutuhkan waktu lebih lama untuk dimuat.';
+        }
+
         if (!connectionModal.hidden) return;
 
         previousFocusedElement = document.activeElement;
-        connectionDescription.textContent =
-            'Halaman tidak dapat dimuat karena koneksi terputus. Periksa jaringan internet kamu, lalu coba lagi.';
         connectionModal.hidden = false;
         retryConnectionButton.focus();
     }
@@ -81,18 +90,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateConnectionStatus() {
-        const connectionIsImpaired = navigator.onLine === false || isConnectionVerySlow();
+        const nextType = navigator.onLine === false
+            ? 'offline'
+            : (isConnectionVerySlow() ? 'slow' : 'none');
 
-        if (connectionIsImpaired) {
-            if (!connectionIssueActive) {
-                connectionIssueActive = true;
-                showConnectionModal();
-            }
+        if (nextType === 'none') {
+            connectionIssueType = 'none';
+            hideConnectionModal(false);
             return;
         }
 
-        connectionIssueActive = false;
-        hideConnectionModal(false);
+        if (nextType !== connectionIssueType) {
+            connectionIssueType = nextType;
+            showConnectionModal(nextType);
+        }
     }
 
     closeConnectionButton.addEventListener('click', function () {
@@ -132,6 +143,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 5000);
 
         retryConnectionButton.disabled = true;
+        retryConnectionButton.textContent = 'Memeriksa...';
 
         try {
             await fetch('/KELOMPOK-5/pages/login.php?connection_check=' + Date.now(), {
@@ -140,10 +152,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 cache: 'no-store',
                 signal: controller.signal
             });
-            window.location.reload();
+            if (isConnectionVerySlow()) {
+                hideConnectionModal(true);
+            } else {
+                window.location.reload();
+            }
         } catch {
-            connectionIssueActive = true;
-            connectionModal.hidden = false;
+            const fallbackType = navigator.onLine === false ? 'offline' : 'slow';
+            connectionIssueType = fallbackType;
+            showConnectionModal(fallbackType);
         } finally {
             window.clearTimeout(timeoutId);
             retryConnectionButton.disabled = false;
@@ -226,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 isApiRequest
                 && error.name !== 'AbortError'
                 && navigator.onLine !== false
-                && !isConnectionVerySlow()
+                && connectionModal.hidden
             ) {
                 showApiErrorNotification(
                     'Gagal memuat data. Periksa koneksi internet, lalu coba lagi.'
