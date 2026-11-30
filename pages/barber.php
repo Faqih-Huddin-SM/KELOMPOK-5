@@ -316,6 +316,6 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<script src="/KELOMPOK-5/assets/js/barber.js?v=17"></script>
+<script src="/KELOMPOK-5/assets/js/barber.js?v=18"></script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
