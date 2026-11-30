@@ -682,6 +682,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!username) {
                 setFieldError(tambahUsername, errTambahUsername, 'Username wajib diisi.');
                 valid = false;
+            } else if (daftarBarber.some(function (b) {
+                return String(b.username || '').trim().toLowerCase() === username.toLowerCase();
+            })) {
+                setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                tampilkanNotifikasi('Username sudah dipakai', 'error');
+                valid = false;
             }
 
             if (!password) {
@@ -732,8 +738,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 tampilkanNotifikasi(result.message || 'Barber berhasil ditambahkan.', 'berhasil');
                 await muatBarber();
             } catch (err) {
-                if (bannerErrTambah) bannerErrTambah.hidden = false;
-                tampilkanNotifikasi(err.message, 'error');
+                if (/username/i.test(err.message || '')) {
+                    setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                    tampilkanNotifikasi('Username sudah dipakai', 'error');
+                } else {
+                    if (bannerErrTambah) bannerErrTambah.hidden = false;
+                    tampilkanNotifikasi(err.message, 'error');
+                }
             } finally {
                 btnSimpanTambah.disabled = false;
                 btnSimpanTambah.textContent = 'Simpan';
