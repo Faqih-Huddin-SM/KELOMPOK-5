@@ -130,5 +130,7 @@
 </footer>
 
 <script src="publik.js?v=<?= filemtime(__DIR__ . '/publik.js') ?>"></script>
+<!-- [Card 6.6.5] FE2: Info usaha publik (Tentang & Kunjungi Kami) -->
+<script src="info_usaha_slot.js?v=<?= filemtime(__DIR__ . '/info_usaha_slot.js') ?>"></script>
 </body>
 </html>
