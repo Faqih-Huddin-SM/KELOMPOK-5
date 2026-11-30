@@ -1,4 +1,3 @@
-
 <?php
 
 header('Content-Type: application/json; charset=utf-8');
@@ -71,9 +70,9 @@ try {
     require_once __DIR__ . '/../../config/config.php';
 
     $stmt = $pdo->prepare(
-        'SELECT id_user, username, password_hash, nama, role
+        'SELECT id_user, username, password_hash, nama, role, aktif
          FROM users
-         WHERE username = ? AND aktif = 1
+         WHERE username = ?
          LIMIT 1'
     );
 
@@ -84,6 +83,15 @@ try {
         kirimJson(401, [
             'success' => false,
             'message' => 'Username atau password salah.',
+            'error_code' => 'UNAUTHORIZED'
+        ]);
+    }
+
+    // Kredensial benar tetapi akun dinonaktifkan owner.
+    if ((int) $user['aktif'] !== 1) {
+        kirimJson(401, [
+            'success' => false,
+            'message' => 'Akun tidak aktif',
             'error_code' => 'UNAUTHORIZED'
         ]);
     }
