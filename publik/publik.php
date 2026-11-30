@@ -40,6 +40,9 @@
   </nav>
 </header>
 
+<!-- BANNER BATAS LAJU (429): teks diisi dari message respons BE -->
+<div class="banner" id="banner" hidden role="alert"><div class="catatan terang baris satu"><i class="tp r"></i><div class="ik jam"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#D64545"/><circle cx="24" cy="27" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 21v6l4 3M20 12h8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><p id="bannerTeks">Terlalu banyak permintaan. Silakan coba lagi sebentar lagi</p></div></div>
+
 <main>
 <!-- HERO CAROUSEL: daftar foto ada di publik.js (HERO_SLIDES) -->
 <section class="hero" id="beranda">
@@ -63,10 +66,13 @@
 
 <!-- TENTANG: tampilan saja, isi dikerjakan kartu 6.6 -->
 <section class="blok gelap tex" id="tentang">
-  <div class="wrap">
-    <small class="kicker">TENTANG KAMI</small>
-    <h2>Tentang Kataji</h2>
-    <p class="isi">Kataji Barbershop hadir untuk memberi potongan rapi dengan pelayanan yang ramah. Barber kami berpengalaman dari gaya klasik hingga modern, dan kami selalu menjaga kebersihan alat serta kenyamanan Anda selama di kursi cukur.</p>
+  <div class="wrap tg">
+    <div>
+      <small class="kicker">TENTANG KAMI</small>
+      <h2>Tentang Kataji</h2>
+      <p class="isi">Kataji Barbershop hadir untuk memberi potongan rapi dengan pelayanan yang ramah. Barber kami berpengalaman dari gaya klasik hingga modern, dan kami selalu menjaga kebersihan alat serta kenyamanan Anda selama di kursi cukur.</p>
+    </div>
+    <aside class="kutip" aria-hidden="true"><span>&ldquo;</span><b>Rapi, nyaman, <em>tepercaya.</em></b></aside>
   </div>
 </section>
 
@@ -78,9 +84,10 @@
 
 <!-- BARBER: carousel 3D, data dari GET api/barber/publik.php -->
 <section class="blok biru tex" id="barber">
-  <div class="wrap">
-    <small class="kicker">TIM KAMI</small>
-    <h2>Barber Kami</h2>
+  <div class="wrap bh">
+    <div><small class="kicker">TIM KAMI</small><h2>Barber Kami</h2></div>
+    <!-- panah hanya tampil di desktop (>= 900px) -->
+    <div class="navdesk" id="navDesk" hidden><button class="pan" id="bPrev" aria-label="Barber sebelumnya">&#8249;</button><button class="pan" id="bNext" aria-label="Barber berikutnya">&#8250;</button></div>
   </div>
   <div class="panggung" id="panggung" tabindex="0" aria-label="Daftar barber"></div>
   <p class="petunjuk" id="petunjuk" hidden>Geser ke samping untuk melihat barber lain</p>
@@ -111,11 +118,15 @@
     <div class="wrap">
       <small class="kicker">KUNJUNGI KAMI</small>
       <h2>Lokasi &amp; Kontak</h2>
-      <div class="peta">Peta Google Maps</div>
-      <p class="info"><b>Alamat</b>Jl. Contoh Raya No. 12, Kel. Contoh, Kec. Contoh, Kota Contoh</p>
-      <p class="info"><b>Jam Buka</b>Senin sampai Minggu, 10.00 sampai 21.00</p>
-      <a class="pil" href="#">08123456789</a><a class="pil" href="#">@kataji_barber</a>
-      <a class="maps" href="#">Buka di Maps</a>
+      <div class="lg">
+        <div class="peta">Peta Google Maps</div>
+        <div class="lk">
+          <p class="info"><b>Alamat</b>Jl. Contoh Raya No. 12, Kel. Contoh, Kec. Contoh, Kota Contoh</p>
+          <p class="info"><b>Jam Buka</b>Senin sampai Minggu, 10.00 sampai 21.00</p>
+          <a class="pil" href="#">08123456789</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji.barber</a>
+          <a class="maps" href="#">Buka di Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -124,13 +135,12 @@
 <footer class="foot">
   <div class="wrap">
     <div class="fbrand"><img src="../assets/img/logo-kataji.png" alt="" class="logo"><strong class="brand">Kataji Barbershop</strong></div>
+    <nav class="flink"><a href="#tentang">Tentang</a><a href="#barber">Barber Kami</a><a href="#layanan">Layanan &amp; Harga</a><a href="#lokasi">Lokasi &amp; Kontak</a></nav>
     <p class="tag">Rapi, nyaman, tepercaya.</p>
     <small>&copy; 2026 Kataji Barbershop</small>
   </div>
 </footer>
 
 <script src="publik.js?v=<?= filemtime(__DIR__ . '/publik.js') ?>"></script>
-<!-- [Card 6.6.5] FE2: Info usaha publik (Tentang & Kunjungi Kami) -->
-<script src="info_usaha_slot.js?v=<?= filemtime(__DIR__ . '/info_usaha_slot.js') ?>"></script>
 </body>
 </html>
