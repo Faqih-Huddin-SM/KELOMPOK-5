@@ -578,6 +578,8 @@ document.addEventListener('DOMContentLoaded', function () {
             imgPreviewUbah.src = '';
             inisialUbah.textContent = 'B';
             inisialUbah.hidden = false;
+            isiNamaFile('namaFileUbah', '');
+            perbaruiTombolHapusFoto(false);
             if (bannerErrUbah) bannerErrUbah.hidden = true;
         }
         // Reset form reset pw
@@ -760,6 +762,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let barberUbahSaatIni = null;   // barber yang sedang dibuka di modal Ubah Profil
 
+    function perbaruiTombolHapusFoto(adaFoto) {
+        if (!btnHapusFoto) return;
+        const tampil = Boolean(adaFoto);
+        btnHapusFoto.hidden = !tampil;
+        btnHapusFoto.disabled = !tampil;
+        btnHapusFoto.style.display = tampil ? '' : 'none';
+    }
+
     function bukaModalUbah(barber) {
         barberUbahSaatIni = barber;
         resetSemua();
@@ -772,6 +782,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Preview foto
         aturPreviewFoto(previewFotoUbah, inisialUbah, imgPreviewUbah, barber, barber.nama);
         isiNamaFileUbah(barber.foto || barber.foto_url);
+        perbaruiTombolHapusFoto(Boolean(dapatkanUrlFoto(barber.foto || barber.foto_url)));
 
         bukaModal(modalUbah);
         if (ubahNama) ubahNama.focus();
@@ -845,6 +856,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Hapus Foto
     if (btnHapusFoto) {
         btnHapusFoto.addEventListener('click', async function () {
+            if (btnHapusFoto.hidden || btnHapusFoto.disabled) return;
             const idUser = ubahIdUser.value;
             if (!idUser) return;
 
@@ -867,17 +879,25 @@ document.addEventListener('DOMContentLoaded', function () {
                 fotoUbahDihapus = true;
                 isiNamaFileUbah('');
                 inputFotoUbah.value = '';
+                if (barberUbahSaatIni) {
+                    barberUbahSaatIni.foto = null;
+                    barberUbahSaatIni.foto_url = null;
+                }
                 // Update data lokal
                 const idx = daftarBarber.findIndex(function (b) { return String(b.id_user) === String(idUser); });
                 if (idx !== -1) {
                     daftarBarber[idx].foto = null;
                     daftarBarber[idx].foto_url = null;
                 }
+                perbaruiTombolHapusFoto(false);
                 tampilkanNotifikasi('Foto berhasil dihapus.', 'berhasil');
             } catch (err) {
                 tampilkanNotifikasi(err.message, 'error');
             } finally {
-                btnHapusFoto.disabled = false;
+                const masihAdaFoto = Boolean(
+                    barberUbahSaatIni && dapatkanUrlFoto(barberUbahSaatIni.foto || barberUbahSaatIni.foto_url)
+                );
+                perbaruiTombolHapusFoto(masihAdaFoto);
             }
         });
     }
