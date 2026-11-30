@@ -38,7 +38,7 @@ unset($_SESSION['login_notification']);
     <!-- Custom Style -->
     <link
         rel="stylesheet"
-        href="/KELOMPOK-5/assets/css/style.css?v=56"
+        href="/KELOMPOK-5/assets/css/style.css?v=57"
     >
 </head>
 

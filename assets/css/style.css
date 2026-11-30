@@ -2253,12 +2253,14 @@ body:has(.login-page) main.container {
     font-size: 13px;
     font-weight: 600;
     opacity: 0;
-    z-index: 9999;
+    pointer-events: none;
+    z-index: 10100;
     transition: all 0.3s ease;
 }
 
 .transaction-success.show {
     opacity: 1;
+    pointer-events: auto;
     transform: translateX(-50%) translateY(0);
 }
 

@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ======================================================
 
     function buatInisial(nama) {
-        if (!nama || typeof nama !== 'string') return '?';
+        if (!nama || typeof nama !== 'string' || !nama.trim()) return 'B';
         return nama.trim().charAt(0).toUpperCase();
     }
 
@@ -560,8 +560,9 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             imgPreviewTambah.hidden = true;
             imgPreviewTambah.src = '';
-            inisialTambah.textContent = '?';
+            inisialTambah.textContent = 'B';
             inisialTambah.hidden = false;
+            isiNamaFile('namaFileTambah', '');
             if (bannerErrTambah) bannerErrTambah.hidden = true;
         }
         // Reset form ubah
@@ -575,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             imgPreviewUbah.hidden = true;
             imgPreviewUbah.src = '';
-            inisialUbah.textContent = '?';
+            inisialUbah.textContent = 'B';
             inisialUbah.hidden = false;
             if (bannerErrUbah) bannerErrUbah.hidden = true;
         }
@@ -612,14 +613,22 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('batalTambahBarber').addEventListener('click', tutupModalTambah);
     }
 
+    function isFotoFormatValid(file) {
+        if (!file) return true;
+        if (file.type === 'image/jpeg' || file.type === 'image/png') return true;
+        if (!file.type) {
+            return /\.(jpe?g|png)$/i.test(file.name || '');
+        }
+        return false;
+    }
+
     // Preview foto Tambah
     if (inputFotoTambah) {
         inputFotoTambah.addEventListener('change', function () {
             const file = inputFotoTambah.files[0];
             if (!file) return;
-            if (file.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
-                inputFotoTambah.value = '';
+            isiNamaFile('namaFileTambah', file.name);
+            if (!isFotoFormatValid(file) || file.size > MAX_FOTO_BYTES) {
                 return;
             }
             const reader = new FileReader();
@@ -663,7 +672,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let valid = true;
 
             if (!nama) {
-                setFieldError(tambahNama, errTambahNama, 'Nama wajib diisi.');
+                setFieldError(tambahNama, errTambahNama, 'Nama barber wajib diisi');
                 valid = false;
             } else if (nama.length > 100) {
                 setFieldError(tambahNama, errTambahNama, 'Nama maksimal 100 karakter.');
@@ -688,8 +697,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (foto && foto.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
+            if (foto && !isFotoFormatValid(foto)) {
+                tampilkanNotifikasi('Format foto harus JPG atau PNG', 'error');
+                valid = false;
+            } else if (foto && foto.size > MAX_FOTO_BYTES) {
+                tampilkanNotifikasi('Ukuran foto maksimal 10 MB', 'error');
                 valid = false;
             }
 
@@ -754,13 +766,17 @@ document.addEventListener('DOMContentLoaded', function () {
         if (ubahNama) ubahNama.focus();
     }
 
-    // Nama file foto di samping tombol Ganti/Hapus Foto
-    function isiNamaFileUbah(teks) {
-        const el = document.getElementById('namaFileUbah');
+    // Nama file foto di samping tombol Unggah/Ganti/Hapus Foto
+    function isiNamaFile(elementId, teks) {
+        const el = document.getElementById(elementId);
         if (!el) return;
         const nama = teks ? String(teks).split('?')[0].split('/').pop() : '';
         el.textContent = nama;
         el.title = nama;
+    }
+
+    function isiNamaFileUbah(teks) {
+        isiNamaFile('namaFileUbah', teks);
     }
 
     function tutupModalUbah() {
@@ -781,12 +797,10 @@ document.addEventListener('DOMContentLoaded', function () {
         inputFotoUbah.addEventListener('change', function () {
             const file = inputFotoUbah.files[0];
             if (!file) return;
-            if (file.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
-                inputFotoUbah.value = '';
+            isiNamaFileUbah(file.name);
+            if (!isFotoFormatValid(file) || file.size > MAX_FOTO_BYTES) {
                 return;
             }
-            isiNamaFileUbah(file.name);
             const reader = new FileReader();
             reader.onload = function (e) {
                 imgPreviewUbah.src = e.target.result;
@@ -874,7 +888,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let valid = true;
 
             if (!nama) {
-                setFieldError(ubahNama, errUbahNama, 'Nama wajib diisi.');
+                setFieldError(ubahNama, errUbahNama, 'Nama barber wajib diisi');
                 valid = false;
             } else if (nama.length > 100) {
                 setFieldError(ubahNama, errUbahNama, 'Nama maksimal 100 karakter.');
@@ -886,8 +900,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (foto && foto.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
+            if (foto && !isFotoFormatValid(foto)) {
+                tampilkanNotifikasi('Format foto harus JPG atau PNG', 'error');
+                valid = false;
+            } else if (foto && foto.size > MAX_FOTO_BYTES) {
+                tampilkanNotifikasi('Ukuran foto maksimal 10 MB', 'error');
                 valid = false;
             }
 

@@ -6,8 +6,8 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Endpoint backend info usaha (siap dihubungkan saat API tersedia)
-    const API_KONTEN_WEB = '/KELOMPOK-5/api/publik/info_usaha.php';
+    // Endpoint backend info usaha (Card 6.6.3)
+    const API_KONTEN_WEB = '/KELOMPOK-5/api/info_usaha/index.php';
 
     // DOM Refs
     const form           = document.getElementById('formKontenWeb');
@@ -205,6 +205,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (jamKosong.length > 0) {
             setJamError('Jam buka wajib diisi', jamKosong);
             valid = false;
+        } else if (parseInt(hariSelesai, 10) < parseInt(hariMulai, 10)) {
+            setJamError('Hari akhir tidak boleh sebelum hari awal', [selectHariMulai, selectHariSelesai]);
+            valid = false;
         } else {
             const menitBuka  = parseWaktuMenit(jamBukaRaw);
             const menitTutup = parseWaktuMenit(jamTutupRaw);
@@ -295,15 +298,20 @@ document.addEventListener('DOMContentLoaded', function () {
     // 3. MUAT & SIMPAN DATA
     // ======================================================
 
+    function formatWaktuKirim(teks) {
+        const normal = formatWaktuNormal(teks);
+        return normal.replace('.', ':');
+    }
+
     function isiForm(data) {
         if (!data || typeof data !== 'object') return;
         if (data.alamat !== undefined && data.alamat !== null) inputAlamat.value = data.alamat;
         if (data.tautan_peta !== undefined && data.tautan_peta !== null) inputPeta.value = data.tautan_peta;
-        if (data.hari_mulai) selectHariMulai.value = data.hari_mulai;
-        if (data.hari_selesai) selectHariSelesai.value = data.hari_selesai;
+        if (data.hari_awal) selectHariMulai.value = String(data.hari_awal);
+        if (data.hari_akhir) selectHariSelesai.value = String(data.hari_akhir);
         if (data.jam_buka) inputJamBuka.value = formatWaktuNormal(data.jam_buka);
         if (data.jam_tutup) inputJamTutup.value = formatWaktuNormal(data.jam_tutup);
-        if (data.whatsapp !== undefined && data.whatsapp !== null) inputWhatsapp.value = data.whatsapp;
+        if (data.nomor_whatsapp !== undefined && data.nomor_whatsapp !== null) inputWhatsapp.value = data.nomor_whatsapp;
 
         if (data.instagram) inputInstagram.value = bersihkanUsername(data.instagram);
         if (data.tiktok)    inputTiktok.value    = bersihkanUsername(data.tiktok);
@@ -321,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function muatKontenWeb() {
         try {
             const resp = await fetch(API_KONTEN_WEB);
-            if (resp.status === 404) return; // Endpoint belum tersedia, tampilkan form kosong
+            if (resp.status === 404) return;
             const json = await resp.json().catch(function () { return {}; });
             if (!resp.ok) {
                 throw new Error(json.message || 'Gagal memuat konten web.');
@@ -345,18 +353,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const payload = {
-            alamat:       inputAlamat.value.trim(),
-            tautan_peta:  inputPeta.value.trim(),
-            hari_mulai:   selectHariMulai.value || null,
-            hari_selesai: selectHariSelesai.value || null,
-            jam_buka:     inputJamBuka.value.trim() ? formatWaktuNormal(inputJamBuka.value) : null,
-            jam_tutup:    inputJamTutup.value.trim() ? formatWaktuNormal(inputJamTutup.value) : null,
-            whatsapp:     inputWhatsapp.value.trim(),
-            instagram:    bersihkanUsername(inputInstagram.value) || null,
-            tiktok:       bersihkanUsername(inputTiktok.value) || null,
-            facebook:     bersihkanUsername(inputFacebook.value) || null,
-            tagline:      inputTagline.value.trim() || null,
-            tentang:      inputTentang.value.trim() || null
+            alamat:         inputAlamat.value.trim(),
+            tautan_peta:    inputPeta.value.trim(),
+            hari_awal:      parseInt(selectHariMulai.value, 10),
+            hari_akhir:     parseInt(selectHariSelesai.value, 10),
+            jam_buka:       formatWaktuKirim(inputJamBuka.value),
+            jam_tutup:      formatWaktuKirim(inputJamTutup.value),
+            nomor_whatsapp: inputWhatsapp.value.trim(),
+            instagram:      bersihkanUsername(inputInstagram.value) || null,
+            tiktok:         bersihkanUsername(inputTiktok.value) || null,
+            facebook:       bersihkanUsername(inputFacebook.value) || null,
+            tagline:        inputTagline.value.trim() || null,
+            tentang:        inputTentang.value.trim() || null
         };
 
         btnSimpan.disabled = true;
