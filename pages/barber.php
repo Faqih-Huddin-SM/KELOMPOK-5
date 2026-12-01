@@ -236,6 +236,7 @@ include __DIR__ . '/../includes/header.php';
                     <label for="ubahNama"><strong>Nama <span style="color:#D64545;" aria-hidden="true">*</span></strong></label>
                     <input type="text" id="ubahNama" name="nama" maxlength="100" placeholder="Masukkan nama barber">
                     <span id="errorUbahNama" class="barber-field-error"></span>
+                    <small class="barber-modal-hint">Maksimal 100 karakter</small>
                 </div>
 
                 <!-- Username (disabled) -->

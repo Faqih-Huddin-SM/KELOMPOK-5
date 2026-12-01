@@ -24,7 +24,7 @@ $aktif_user = isset($barberData['aktif']) ? (int) $barberData['aktif'] : 1;
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="/KELOMPOK-5/assets/css/status_saya.css?v=8">
+<link rel="stylesheet" href="/KELOMPOK-5/assets/css/status_saya.css?v=9">
 
 <div class="status-page"
      data-user-id="<?= $id_user ?>"

@@ -38,7 +38,7 @@ unset($_SESSION['login_notification']);
     <!-- Custom Style -->
     <link
         rel="stylesheet"
-        href="/KELOMPOK-5/assets/css/style.css?v=59"
+        href="/KELOMPOK-5/assets/css/style.css?v=62"
     >
 </head>
 
@@ -51,7 +51,7 @@ unset($_SESSION['login_notification']);
 <div class="app-layout">
 
     <!-- SIDEBAR -->
-    <aside class="app-sidebar">
+    <aside class="app-sidebar <?= $role === 'owner' ? 'app-sidebar--owner' : '' ?>">
 
         <!-- LOGO & BRAND -->
         <div class="sidebar-logo">
