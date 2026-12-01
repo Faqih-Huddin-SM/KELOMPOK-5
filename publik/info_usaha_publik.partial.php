@@ -1,155 +1,60 @@
-<?php
-/**
- * Partial Halaman Publik: Tentang Kami & Kunjungi Kami
- * Card [6.6.5] FE - Siap ditempelkan pada slot kerangka halaman publik [6.4.2]
- */
-?>
-<link rel="stylesheet" href="/KELOMPOK-5/publik/info_usaha_publik.css?v=1">
+/* Kataji Barbershop - Info Usaha di halaman publik (kartu 6.6.5, bagian tampilan)
+   Dimuat SETELAH publik.css. Hanya menyentuh #tentang, #lokasi, dan elemen yang diatur info_usaha_slot.js.
+   Ukuran diambil dari file desain Figma "Halaman Publik" (lebar HP 390px). */
 
-<!-- ===================================================
-     SECTION: TENTANG KAMI (Tersembunyi bila kosong)
-=================================================== -->
-<section id="tentang" class="kwp-section kwp-tentang" aria-labelledby="kwpJudulTentang" hidden>
-    <div class="kwp-barber-stripe" aria-hidden="true"></div>
+/* atribut hidden harus menang atas display bawaan publik.css */
+#tentang[hidden],.sobek[hidden],#lokasi[hidden],.kutip[hidden],#menu a[hidden],.flink a[hidden]{display:none}
 
-    <div class="kwp-container">
-        <div class="kwp-tentang-inner">
-            <p class="kwp-eyebrow">TENTANG KAMI</p>
-            <h2 id="kwpJudulTentang" class="kwp-heading">Tentang Kataji</h2>
-            <p id="kwpTentangTeks" class="kwp-tentang-text"></p>
-        </div>
-    </div>
+#tentang .kicker,#lokasi .kicker{font-size:.75rem}       /* desain: 12px */
 
-    <div class="kwp-divider-bottom" aria-hidden="true">
-        <svg viewBox="0 0 390 28" preserveAspectRatio="none">
-            <polygon points="0,8 48,18 96,4 152,20 218,6 286,22 346,8 390,16 390,28 0,28" fill="#FFFFFF"/>
-        </svg>
-    </div>
-</section>
+/* tekstur grain desain: berkasnya ada di folder ini (publik/), bukan publik/img/ seperti tertulis di publik.css */
+#tentang.tex::before,#lokasi.tex::before{background-image:url(tekstur-putih.png)}
 
-<!-- ===================================================
-     SECTION: KUNJUNGI KAMI (LOKASI & KONTAK)
-=================================================== -->
-<section id="kunjungi" class="kwp-section kwp-kunjungi" aria-labelledby="kwpJudulKunjungi" hidden>
-    <div class="kwp-divider-top" aria-hidden="true">
-        <svg viewBox="0 0 390 30" preserveAspectRatio="none">
-            <polygon points="0,0 390,0 390,14 338,6 276,22 214,8 148,24 90,10 38,20 0,10" fill="#F3F4FA"/>
-        </svg>
-    </div>
+/* ---------- TENTANG KAMI ---------- */
+#tentang .isi{white-space:pre-line}                      /* baris baru dari owner tetap terbaca */
+@media(max-width:899.98px){
+  #tentang{padding-top:2.5625rem;padding-bottom:2.25rem}                       /* tinggi bagian di desain HP: 281px */
+  #tentang .isi{max-width:19.5rem;margin-top:.4rem;font-size:.9375rem;line-height:1.625}   /* desain HP: 15px, teks selebar ~312px */
+}
+@media(min-width:900px){.tg.tanpa-kutip{grid-template-columns:1fr}}              /* tanpa tagline, teks melebar */
 
-    <div class="kwp-container">
-        <p class="kwp-eyebrow">KUNJUNGI KAMI</p>
-        <h2 id="kwpJudulKunjungi" class="kwp-heading">Lokasi &amp; Kontak</h2>
+/* ---------- LOKASI & KONTAK ---------- */
+@media(max-width:899.98px){#lokasi{padding-top:3.625rem}}   /* jarak dari tepi sobek Layanan ke judul di desain HP: 66px */
+/* kartu penanda peta (bukan peta tertanam) */
+#lokasi .peta{display:flex;flex-direction:column;align-items:center;justify-content:center;height:11.875rem;margin:.75rem 0 1.25rem;padding-bottom:.0625rem;
+  border-radius:1.375rem;background:linear-gradient(152deg,#3B3DA8,#1E2060);color:var(--ln);text-decoration:none}
+#lokasi .peta svg{width:3.25rem;height:3.25rem;flex:none}
+#lokasi .peta span{font-size:.5625rem;line-height:1rem;opacity:.9}   /* label kecil seperti desain (9px) */
 
-        <div class="kwp-kunjungi-grid">
+/* Alamat dan Jam Buka: ikon bulat + judul + isi */
+#lokasi .info{display:flex;align-items:flex-start;gap:1rem;margin:0 0 1.625rem;line-height:1.25;color:#fff}
+#lokasi .iu-ik{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--n2);color:var(--ln)}
+#lokasi .iu-ik svg{width:1.5rem;height:1.5rem}
+#lokasi .iu-tx{min-width:0;padding-right:1.75rem}        /* lebar teks desain HP ~260px: pemenggalan baris sama */
+#lokasi .info b{display:block;padding-top:.0625rem;margin-bottom:.0625rem;font-size:.75rem;line-height:1rem;font-weight:700;color:var(--ln)}
+#lokasi .iu-tx span{display:block;font-size:.875rem;line-height:1.25rem}
 
-            <!-- Preview Peta Google Maps -->
-            <a id="kwpMapCard" class="kwp-map-card" href="#" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
-                </svg>
-                <span class="kwp-map-card-label">Peta Google Maps</span>
-            </a>
+/* pil kontak: WhatsApp, Instagram, TikTok, Facebook */
+#lokasi .iu-kontak{display:flow-root;padding-top:.375rem}
+#lokasi .pil{display:flex;align-items:center;gap:.75rem;height:2.75rem;margin:0 0 .5rem;padding:0 1rem 0 .3125rem;border:1px solid var(--bd);
+  border-radius:2rem;background:var(--kartu);color:#fff;font-size:.875rem;line-height:1.25;text-decoration:none}
+#lokasi .iu-pik{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--n2);color:var(--ln)}
+#lokasi .iu-pik svg{width:1.5rem;height:1.5rem}
+#lokasi .iu-pt{min-width:0;padding-top:.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-            <!-- Detail Info, Kontak & Tombol Maps -->
-            <div class="kwp-info-col">
+/* tombol utama */
+#lokasi .maps{display:flex;align-items:center;justify-content:center;gap:.875rem;height:3.25rem;margin-top:.375rem;padding:0 1.375rem 0 0;
+  border-radius:2rem;background:var(--y);color:var(--n0);font-size:1rem;line-height:1.5rem;font-weight:700;text-decoration:none}
+#lokasi .maps svg{flex:none;width:1.5rem;height:1.5rem;margin:0 -1px 0 1px}
+#lokasi .maps span{padding-top:.375rem}
 
-                <div class="kwp-info-list">
-                    <!-- Alamat -->
-                    <div id="kwpItemAlamat" class="kwp-info-item">
-                        <span class="kwp-info-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                        </span>
-                        <div class="kwp-info-content">
-                            <p class="kwp-info-label">Alamat</p>
-                            <p id="kwpAlamat" class="kwp-info-value"></p>
-                        </div>
-                    </div>
+/* interaksi */
+#lokasi a:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#lokasi .peta,#lokasi .pil,#lokasi .maps{transition:filter .2s,border-color .2s}}
+#lokasi .peta:hover,#lokasi .maps:hover{filter:brightness(1.08)}
+#lokasi .pil:hover{border-color:var(--n3)}
 
-                    <!-- Jam Buka -->
-                    <div id="kwpItemJam" class="kwp-info-item">
-                        <span class="kwp-info-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
-                            </svg>
-                        </span>
-                        <div class="kwp-info-content">
-                            <p class="kwp-info-label">Jam Buka</p>
-                            <p id="kwpJamBuka" class="kwp-info-value"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kontak & Media Sosial -->
-                <div class="kwp-links-list">
-                    <!-- WhatsApp -->
-                    <a id="kwpLinkWa" class="kwp-pill-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                        <span class="kwp-pill-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                            </svg>
-                        </span>
-                        <span id="kwpTextWa" class="kwp-pill-text"></span>
-                    </a>
-
-                    <!-- Instagram -->
-                    <a id="kwpLinkIg" class="kwp-pill-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                        <span class="kwp-pill-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                            </svg>
-                        </span>
-                        <span id="kwpTextIg" class="kwp-pill-text"></span>
-                    </a>
-
-                    <!-- TikTok -->
-                    <a id="kwpLinkTt" class="kwp-pill-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                        <span class="kwp-pill-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-                            </svg>
-                        </span>
-                        <span id="kwpTextTt" class="kwp-pill-text"></span>
-                    </a>
-
-                    <!-- Facebook -->
-                    <a id="kwpLinkFb" class="kwp-pill-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                        <span class="kwp-pill-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-                            </svg>
-                        </span>
-                        <span id="kwpTextFb" class="kwp-pill-text"></span>
-                    </a>
-                </div>
-
-                <!-- Tombol Aksi Utama: Buka di Maps -->
-                <a id="kwpBtnMaps" class="kwp-btn-maps" href="#" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    <span>Buka di Maps</span>
-                </a>
-
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Tombol WhatsApp Melayang (khusus layar HP) -->
-<a id="kwpWaFloat" class="kwp-wa-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Hubungi Kataji via WhatsApp" hidden>
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/>
-    </svg>
-</a>
-
-<script src="/KELOMPOK-5/publik/info_usaha_publik.js?v=1"></script>
+@media(min-width:900px){
+  #lokasi .lg .peta{height:100%;min-height:17rem;margin:0}
+  #lokasi .lg.tanpa-peta{grid-template-columns:1fr;max-width:32rem}
+}
