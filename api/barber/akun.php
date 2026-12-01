@@ -203,7 +203,7 @@ try {
         $nama = validasiNamaAkun($data);
 
         $stmtAda = $pdo->prepare(
-        "SELECT id_user, spesialisasi FROM users WHERE id_user = ? LIMIT 1"
+        "SELECT id_user, spesialisasi FROM users WHERE id_user = ? AND role = 'barber' LIMIT 1"
      );
         $stmtAda->execute([$id]);
         $lama = $stmtAda->fetch(PDO::FETCH_ASSOC);
