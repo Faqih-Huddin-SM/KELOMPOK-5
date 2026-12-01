@@ -356,3 +356,46 @@
         width: 100%;
     }
 }
+
+/* Loading State (sesuai desain KONTEN WEB_ Loading State.svg) */
+.kw-loading-card[hidden],
+.kw-form[hidden] {
+    display: none;
+}
+
+.kw-loading-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    min-height: 420px;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.kw-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #E9EAF8;
+    border-top-color: #17186B;
+    border-radius: 50%;
+    animation: kwSpin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+.kw-loading-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #6B6B6B;
+}
+
+@keyframes kwSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}

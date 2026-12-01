@@ -4,7 +4,7 @@ require_role(['owner']);
 include __DIR__ . '/../../../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="/KELOMPOK-5/pages/publik/konten_web/konten_web.css?v=2">
+<link rel="stylesheet" href="/KELOMPOK-5/pages/publik/konten_web/konten_web.css?v=3">
 
 <div class="konten-web-page">
 
@@ -17,7 +17,13 @@ include __DIR__ . '/../../../includes/header.php';
         <p class="kw-subtitle">Atur info usaha yang tampil di halaman publik Kataji</p>
     </header>
 
-    <form id="formKontenWeb" class="kw-form" novalidate>
+    <!-- Loading State -->
+    <div id="kontenWebLoading" class="kw-loading-card" role="status" aria-live="polite">
+        <div class="kw-spinner" aria-hidden="true"></div>
+        <p class="kw-loading-text">Memuat info usaha...</p>
+    </div>
+
+    <form id="formKontenWeb" class="kw-form" novalidate hidden>
 
         <!-- Baris Atas: Info Dasar (kiri) + Media Sosial (kanan) -->
         <div class="kw-top-grid">
@@ -70,26 +76,26 @@ include __DIR__ . '/../../../includes/header.php';
                         <div class="kw-select-wrap">
                             <select id="kwHariMulai" name="hari_mulai" class="kw-select" aria-label="Hari buka mulai">
                                 <option value="">Pilih hari</option>
-                                <option value="Senin">Senin</option>
-                                <option value="Selasa">Selasa</option>
-                                <option value="Rabu">Rabu</option>
-                                <option value="Kamis">Kamis</option>
-                                <option value="Jumat">Jumat</option>
-                                <option value="Sabtu">Sabtu</option>
-                                <option value="Minggu">Minggu</option>
+                                <option value="1">Senin</option>
+                                <option value="2">Selasa</option>
+                                <option value="3">Rabu</option>
+                                <option value="4">Kamis</option>
+                                <option value="5">Jumat</option>
+                                <option value="6">Sabtu</option>
+                                <option value="7">Minggu</option>
                             </select>
                         </div>
                         <span class="kw-sep">sampai</span>
                         <div class="kw-select-wrap">
                             <select id="kwHariSelesai" name="hari_selesai" class="kw-select" aria-label="Hari buka selesai">
                                 <option value="">Pilih hari</option>
-                                <option value="Senin">Senin</option>
-                                <option value="Selasa">Selasa</option>
-                                <option value="Rabu">Rabu</option>
-                                <option value="Kamis">Kamis</option>
-                                <option value="Jumat">Jumat</option>
-                                <option value="Sabtu">Sabtu</option>
-                                <option value="Minggu">Minggu</option>
+                                <option value="1">Senin</option>
+                                <option value="2">Selasa</option>
+                                <option value="3">Rabu</option>
+                                <option value="4">Kamis</option>
+                                <option value="5">Jumat</option>
+                                <option value="6">Sabtu</option>
+                                <option value="7">Minggu</option>
                             </select>
                         </div>
                         <input
@@ -221,7 +227,6 @@ include __DIR__ . '/../../../includes/header.php';
                     id="kwTagline"
                     name="tagline"
                     class="kw-input"
-                    maxlength="100"
                     placeholder="Contoh: Rapi, nyaman, tepercaya."
                     autocomplete="off"
                 >
@@ -240,7 +245,6 @@ include __DIR__ . '/../../../includes/header.php';
                     id="kwTentang"
                     name="tentang"
                     class="kw-textarea kw-textarea--tentang"
-                    maxlength="500"
                     rows="4"
                     placeholder="Ceritakan singkat tentang Kataji Barbershop..."
                 ></textarea>
@@ -262,6 +266,6 @@ include __DIR__ . '/../../../includes/header.php';
 
 </div>
 
-<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=2"></script>
+<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=6"></script>
 
 <?php include __DIR__ . '/../../../includes/footer.php'; ?>

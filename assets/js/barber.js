@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ======================================================
 
     function buatInisial(nama) {
-        if (!nama || typeof nama !== 'string') return '?';
+        if (!nama || typeof nama !== 'string' || !nama.trim()) return 'B';
         return nama.trim().charAt(0).toUpperCase();
     }
 
@@ -560,8 +560,9 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             imgPreviewTambah.hidden = true;
             imgPreviewTambah.src = '';
-            inisialTambah.textContent = '?';
+            inisialTambah.textContent = 'B';
             inisialTambah.hidden = false;
+            isiNamaFile('namaFileTambah', '');
             if (bannerErrTambah) bannerErrTambah.hidden = true;
         }
         // Reset form ubah
@@ -575,8 +576,10 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             imgPreviewUbah.hidden = true;
             imgPreviewUbah.src = '';
-            inisialUbah.textContent = '?';
+            inisialUbah.textContent = 'B';
             inisialUbah.hidden = false;
+            isiNamaFile('namaFileUbah', '');
+            perbaruiTombolHapusFoto(false);
             if (bannerErrUbah) bannerErrUbah.hidden = true;
         }
         // Reset form reset pw
@@ -612,14 +615,22 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('batalTambahBarber').addEventListener('click', tutupModalTambah);
     }
 
+    function isFotoFormatValid(file) {
+        if (!file) return true;
+        if (file.type === 'image/jpeg' || file.type === 'image/png') return true;
+        if (!file.type) {
+            return /\.(jpe?g|png)$/i.test(file.name || '');
+        }
+        return false;
+    }
+
     // Preview foto Tambah
     if (inputFotoTambah) {
         inputFotoTambah.addEventListener('change', function () {
             const file = inputFotoTambah.files[0];
             if (!file) return;
-            if (file.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
-                inputFotoTambah.value = '';
+            isiNamaFile('namaFileTambah', file.name);
+            if (!isFotoFormatValid(file) || file.size > MAX_FOTO_BYTES) {
                 return;
             }
             const reader = new FileReader();
@@ -663,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let valid = true;
 
             if (!nama) {
-                setFieldError(tambahNama, errTambahNama, 'Nama wajib diisi.');
+                setFieldError(tambahNama, errTambahNama, 'Nama barber wajib diisi');
                 valid = false;
             } else if (nama.length > 100) {
                 setFieldError(tambahNama, errTambahNama, 'Nama maksimal 100 karakter.');
@@ -672,6 +683,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!username) {
                 setFieldError(tambahUsername, errTambahUsername, 'Username wajib diisi.');
+                valid = false;
+            } else if (daftarBarber.some(function (b) {
+                return String(b.username || '').trim().toLowerCase() === username.toLowerCase();
+            })) {
+                setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                tampilkanNotifikasi('Username sudah dipakai', 'error');
                 valid = false;
             }
 
@@ -688,12 +705,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (foto && foto.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
+            if (foto && !isFotoFormatValid(foto)) {
+                tampilkanNotifikasi('Format foto harus JPG atau PNG', 'error');
+                valid = false;
+            } else if (foto && foto.size > MAX_FOTO_BYTES) {
+                tampilkanNotifikasi('Ukuran foto maksimal 10 MB', 'error');
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrTambah) bannerErrTambah.hidden = false;
+                return;
+            }
 
             btnSimpanTambah.disabled = true;
             btnSimpanTambah.textContent = 'Menyimpan...';
@@ -720,8 +743,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 tampilkanNotifikasi(result.message || 'Barber berhasil ditambahkan.', 'berhasil');
                 await muatBarber();
             } catch (err) {
-                if (bannerErrTambah) bannerErrTambah.hidden = false;
-                tampilkanNotifikasi(err.message, 'error');
+                if (/username/i.test(err.message || '')) {
+                    setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                    if (bannerErrTambah) bannerErrTambah.hidden = false;
+                    tampilkanNotifikasi('Username sudah dipakai', 'error');
+                } else {
+                    if (bannerErrTambah) bannerErrTambah.hidden = false;
+                    tampilkanNotifikasi(err.message, 'error');
+                }
             } finally {
                 btnSimpanTambah.disabled = false;
                 btnSimpanTambah.textContent = 'Simpan';
@@ -737,6 +766,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let barberUbahSaatIni = null;   // barber yang sedang dibuka di modal Ubah Profil
 
+    function perbaruiTombolHapusFoto(adaFoto) {
+        if (!btnHapusFoto) return;
+        const tampil = Boolean(adaFoto);
+        btnHapusFoto.hidden = !tampil;
+        btnHapusFoto.disabled = !tampil;
+        btnHapusFoto.style.display = tampil ? '' : 'none';
+    }
+
     function bukaModalUbah(barber) {
         barberUbahSaatIni = barber;
         resetSemua();
@@ -749,18 +786,23 @@ document.addEventListener('DOMContentLoaded', function () {
         // Preview foto
         aturPreviewFoto(previewFotoUbah, inisialUbah, imgPreviewUbah, barber, barber.nama);
         isiNamaFileUbah(barber.foto || barber.foto_url);
+        perbaruiTombolHapusFoto(Boolean(dapatkanUrlFoto(barber.foto || barber.foto_url)));
 
         bukaModal(modalUbah);
         if (ubahNama) ubahNama.focus();
     }
 
-    // Nama file foto di samping tombol Ganti/Hapus Foto
-    function isiNamaFileUbah(teks) {
-        const el = document.getElementById('namaFileUbah');
+    // Nama file foto di samping tombol Unggah/Ganti/Hapus Foto
+    function isiNamaFile(elementId, teks) {
+        const el = document.getElementById(elementId);
         if (!el) return;
         const nama = teks ? String(teks).split('?')[0].split('/').pop() : '';
         el.textContent = nama;
         el.title = nama;
+    }
+
+    function isiNamaFileUbah(teks) {
+        isiNamaFile('namaFileUbah', teks);
     }
 
     function tutupModalUbah() {
@@ -781,12 +823,10 @@ document.addEventListener('DOMContentLoaded', function () {
         inputFotoUbah.addEventListener('change', function () {
             const file = inputFotoUbah.files[0];
             if (!file) return;
-            if (file.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
-                inputFotoUbah.value = '';
+            isiNamaFileUbah(file.name);
+            if (!isFotoFormatValid(file) || file.size > MAX_FOTO_BYTES) {
                 return;
             }
-            isiNamaFileUbah(file.name);
             const reader = new FileReader();
             reader.onload = function (e) {
                 imgPreviewUbah.src = e.target.result;
@@ -820,6 +860,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Hapus Foto
     if (btnHapusFoto) {
         btnHapusFoto.addEventListener('click', async function () {
+            if (btnHapusFoto.hidden || btnHapusFoto.disabled) return;
             const idUser = ubahIdUser.value;
             if (!idUser) return;
 
@@ -842,17 +883,25 @@ document.addEventListener('DOMContentLoaded', function () {
                 fotoUbahDihapus = true;
                 isiNamaFileUbah('');
                 inputFotoUbah.value = '';
+                if (barberUbahSaatIni) {
+                    barberUbahSaatIni.foto = null;
+                    barberUbahSaatIni.foto_url = null;
+                }
                 // Update data lokal
                 const idx = daftarBarber.findIndex(function (b) { return String(b.id_user) === String(idUser); });
                 if (idx !== -1) {
                     daftarBarber[idx].foto = null;
                     daftarBarber[idx].foto_url = null;
                 }
+                perbaruiTombolHapusFoto(false);
                 tampilkanNotifikasi('Foto berhasil dihapus.', 'berhasil');
             } catch (err) {
                 tampilkanNotifikasi(err.message, 'error');
             } finally {
-                btnHapusFoto.disabled = false;
+                const masihAdaFoto = Boolean(
+                    barberUbahSaatIni && dapatkanUrlFoto(barberUbahSaatIni.foto || barberUbahSaatIni.foto_url)
+                );
+                perbaruiTombolHapusFoto(masihAdaFoto);
             }
         });
     }
@@ -874,7 +923,7 @@ document.addEventListener('DOMContentLoaded', function () {
             let valid = true;
 
             if (!nama) {
-                setFieldError(ubahNama, errUbahNama, 'Nama wajib diisi.');
+                setFieldError(ubahNama, errUbahNama, 'Nama barber wajib diisi');
                 valid = false;
             } else if (nama.length > 100) {
                 setFieldError(ubahNama, errUbahNama, 'Nama maksimal 100 karakter.');
@@ -886,12 +935,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (foto && foto.size > MAX_FOTO_BYTES) {
-                tampilkanNotifikasi('Ukuran foto maksimal 10 MB.', 'error');
+            if (foto && !isFotoFormatValid(foto)) {
+                tampilkanNotifikasi('Format foto harus JPG atau PNG', 'error');
+                valid = false;
+            } else if (foto && foto.size > MAX_FOTO_BYTES) {
+                tampilkanNotifikasi('Ukuran foto maksimal 10 MB', 'error');
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrUbah) bannerErrUbah.hidden = false;
+                return;
+            }
 
             btnSimpanUbah.disabled = true;
             btnSimpanUbah.textContent = 'Menyimpan...';
@@ -994,12 +1049,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function konfirmasiToggle(barber, aktifBaru) {
         const namaBarber = barber.nama || 'barber ini';
+        const namaJudul = namaBarber.length > 40
+            ? namaBarber.substring(0, 40) + '...'
+            : namaBarber;
         const judul = aktifBaru
-            ? `Aktifkan akun ${namaBarber}?`
-            : `Nonaktifkan akun ${namaBarber}?`;
+            ? `Aktifkan akun ${namaJudul}?`
+            : `Nonaktifkan akun ${namaJudul}?`;
+        const namaPesan = namaBarber.length > 50
+            ? namaBarber.substring(0, 50) + '...'
+            : namaBarber;
         const pesan = aktifBaru
-            ? `${namaBarber} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
-            : `${namaBarber} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
+            ? `${namaPesan} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
+            : `${namaPesan} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
         const teksKonfirmasi = aktifBaru ? 'Ya, aktif' : 'Ya, Nonaktifkan';
 
         const setuju = await katajiKonfirmasi({

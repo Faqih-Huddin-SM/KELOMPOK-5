@@ -6,10 +6,11 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Endpoint backend info usaha (siap dihubungkan saat API tersedia)
-    const API_KONTEN_WEB = '/KELOMPOK-5/api/publik/info_usaha.php';
+    // Endpoint backend info usaha (Card 6.6.3)
+    const API_KONTEN_WEB = '/KELOMPOK-5/api/info_usaha/index.php';
 
     // DOM Refs
+    const loadingEl      = document.getElementById('kontenWebLoading');
     const form           = document.getElementById('formKontenWeb');
     const notifikasi     = document.getElementById('kontenWebNotifikasi');
     const btnSimpan      = document.getElementById('btnSimpanKontenWeb');
@@ -154,14 +155,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!val) return true; // opsional
         if (/\s/.test(val)) return false;
         if (/^https?:\/\//i.test(val) || val.includes('/')) return false;
-        return /^[a-zA-Z0-9._-]{1,60}$/.test(val);
+        return /^[A-Za-z0-9._]{1,50}$/.test(val);
     }
 
     function validasiUrlPeta(val) {
-        if (!val) return false;
+        if (!val || val.length > 500) return false;
         try {
             const url = new URL(val);
-            return url.protocol === 'http:' || url.protocol === 'https:';
+            return (url.protocol === 'http:' || url.protocol === 'https:') && url.hostname.includes('.');
         } catch (e) {
             return false;
         }
@@ -170,10 +171,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function validasiSemua() {
         let valid = true;
 
-        // 1. Alamat (wajib)
+        // 1. Alamat (wajib, maks 255 karakter)
         const alamat = inputAlamat.value.trim();
         if (!alamat) {
             setFieldError('alamat', errAlamat, 'Alamat wajib diisi');
+            valid = false;
+        } else if (alamat.length > 255) {
+            setFieldError('alamat', errAlamat, 'Alamat maksimal 255 karakter');
             valid = false;
         } else {
             setFieldError('alamat', errAlamat, '');
@@ -205,6 +209,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (jamKosong.length > 0) {
             setJamError('Jam buka wajib diisi', jamKosong);
             valid = false;
+        } else if (parseInt(hariSelesai, 10) < parseInt(hariMulai, 10)) {
+            setJamError('Hari akhir tidak boleh sebelum hari awal', [selectHariMulai, selectHariSelesai]);
+            valid = false;
         } else {
             const menitBuka  = parseWaktuMenit(jamBukaRaw);
             const menitTutup = parseWaktuMenit(jamTutupRaw);
@@ -219,24 +226,22 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // 4. Nomor WhatsApp (wajib, format angka / +62...)
+        // 4. Nomor WhatsApp (wajib; diawali 08 atau +62; 10-15 angka tanpa +)
         const wa = inputWhatsapp.value.trim();
+        const digitWa = wa.replace(/^\+/, '');
         if (!wa) {
             setFieldError('whatsapp', errWhatsapp, 'Nomor WhatsApp wajib diisi', hintWhatsapp);
             valid = false;
-        } else if (!/^(\+62|62|0)[0-9]{8,14}$/.test(wa)) {
+        } else if (!/^(?:\+62|08)\d+$/.test(wa) || digitWa.length < 10 || digitWa.length > 15) {
             setFieldError('whatsapp', errWhatsapp, 'Nomor WhatsApp tidak valid', hintWhatsapp);
             valid = false;
         } else {
             setFieldError('whatsapp', errWhatsapp, '', hintWhatsapp);
         }
 
-        // 5. Media Sosial (wajib diisi, username valid tanpa spasi/URL)
+        // 5. Media Sosial (opsional; validasi format hanya jika diisi)
         const ig = bersihkanUsername(inputInstagram.value);
-        if (!ig) {
-            setFieldError('instagram', errInstagram, 'Username Instagram wajib diisi');
-            valid = false;
-        } else if (!validasiUsernameSosmed(ig)) {
+        if (ig && !validasiUsernameSosmed(ig)) {
             setFieldError('instagram', errInstagram, 'Username Instagram tidak valid');
             valid = false;
         } else {
@@ -244,10 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const tt = bersihkanUsername(inputTiktok.value);
-        if (!tt) {
-            setFieldError('tiktok', errTiktok, 'Username TikTok wajib diisi');
-            valid = false;
-        } else if (!validasiUsernameSosmed(tt)) {
+        if (tt && !validasiUsernameSosmed(tt)) {
             setFieldError('tiktok', errTiktok, 'Username TikTok tidak valid');
             valid = false;
         } else {
@@ -255,33 +257,22 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const fb = bersihkanUsername(inputFacebook.value);
-        if (!fb) {
-            setFieldError('facebook', errFacebook, 'Username Facebook wajib diisi');
-            valid = false;
-        } else if (!validasiUsernameSosmed(fb)) {
+        if (fb && !validasiUsernameSosmed(fb)) {
             setFieldError('facebook', errFacebook, 'Username Facebook tidak valid');
             valid = false;
         } else {
             setFieldError('facebook', errFacebook, '');
         }
 
-        // 6. Tagline & Tentang (wajib diisi)
-        const tagline = inputTagline.value.trim();
-        if (!tagline) {
-            setFieldError('tagline', errTagline, 'Tagline wajib diisi');
-            valid = false;
-        } else if (inputTagline.value.length > 100) {
+        // 6. Tagline & Tentang (opsional; validasi panjang saja jika diisi)
+        if (inputTagline.value.length > 100) {
             setFieldError('tagline', errTagline, 'Tagline maksimal 100 karakter');
             valid = false;
         } else {
             setFieldError('tagline', errTagline, '');
         }
 
-        const tentang = inputTentang.value.trim();
-        if (!tentang) {
-            setFieldError('tentang', errTentang, 'Tentang usaha wajib diisi');
-            valid = false;
-        } else if (inputTentang.value.length > 500) {
+        if (inputTentang.value.length > 500) {
             setFieldError('tentang', errTentang, 'Tentang maksimal 500 karakter');
             valid = false;
         } else {
@@ -292,18 +283,53 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ======================================================
-    // 3. MUAT & SIMPAN DATA
+    // 3. MAPPING ERROR FIELD DARI BE (422)
     // ======================================================
+
+    function tanganiErrorField(field, pesan) {
+        const jamFields = ['hari_awal', 'hari_akhir', 'jam_buka', 'jam_tutup'];
+        if (jamFields.indexOf(field) !== -1) {
+            setJamError(pesan);
+            return;
+        }
+        const peta = {
+            'alamat':         [errAlamat,    'alamat',       null],
+            'tautan_peta':    [errPeta,      'tautan_peta',  hintPeta],
+            'nomor_whatsapp': [errWhatsapp,  'whatsapp',     hintWhatsapp],
+            'instagram':      [errInstagram, 'instagram',    null],
+            'tiktok':         [errTiktok,    'tiktok',       null],
+            'facebook':       [errFacebook,  'facebook',     null],
+            'tagline':        [errTagline,   'tagline',      null],
+            'tentang':        [errTentang,   'tentang',      null],
+        };
+        const info = peta[field];
+        if (info) {
+            setFieldError(info[1], info[0], pesan, info[2]);
+            const firstErr = form.querySelector('.is-error input, .is-error textarea, .is-error select');
+            if (firstErr) firstErr.focus();
+        } else {
+            tampilkanNotifikasi(pesan, 'error');
+        }
+    }
+
+    // ======================================================
+    // 4. MUAT & SIMPAN DATA
+    // ======================================================
+
+    function formatWaktuKirim(teks) {
+        const normal = formatWaktuNormal(teks);
+        return normal.replace('.', ':');
+    }
 
     function isiForm(data) {
         if (!data || typeof data !== 'object') return;
         if (data.alamat !== undefined && data.alamat !== null) inputAlamat.value = data.alamat;
         if (data.tautan_peta !== undefined && data.tautan_peta !== null) inputPeta.value = data.tautan_peta;
-        if (data.hari_mulai) selectHariMulai.value = data.hari_mulai;
-        if (data.hari_selesai) selectHariSelesai.value = data.hari_selesai;
+        if (data.hari_awal) selectHariMulai.value = String(data.hari_awal);
+        if (data.hari_akhir) selectHariSelesai.value = String(data.hari_akhir);
         if (data.jam_buka) inputJamBuka.value = formatWaktuNormal(data.jam_buka);
         if (data.jam_tutup) inputJamTutup.value = formatWaktuNormal(data.jam_tutup);
-        if (data.whatsapp !== undefined && data.whatsapp !== null) inputWhatsapp.value = data.whatsapp;
+        if (data.nomor_whatsapp !== undefined && data.nomor_whatsapp !== null) inputWhatsapp.value = data.nomor_whatsapp;
 
         if (data.instagram) inputInstagram.value = bersihkanUsername(data.instagram);
         if (data.tiktok)    inputTiktok.value    = bersihkanUsername(data.tiktok);
@@ -318,10 +344,16 @@ document.addEventListener('DOMContentLoaded', function () {
         perbaruiCounter(inputTentang, countTentang, 500);
     }
 
+    function setLoading(aktif) {
+        if (loadingEl) loadingEl.hidden = !aktif;
+        if (form) form.hidden = aktif;
+    }
+
     async function muatKontenWeb() {
+        setLoading(true);
         try {
             const resp = await fetch(API_KONTEN_WEB);
-            if (resp.status === 404) return; // Endpoint belum tersedia, tampilkan form kosong
+            if (resp.status === 404) return;
             const json = await resp.json().catch(function () { return {}; });
             if (!resp.ok) {
                 throw new Error(json.message || 'Gagal memuat konten web.');
@@ -330,9 +362,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 isiForm(json.data);
             }
         } catch (err) {
-            if (err && err.name !== 'TypeError') {
-                tampilkanNotifikasi(err.message, 'error');
-            }
+            const pesanGagalMuat = (err && err.message && err.name !== 'TypeError')
+                ? err.message
+                : 'Gagal memuat info usaha. Periksa koneksi lalu muat ulang halaman.';
+            tampilkanNotifikasi(pesanGagalMuat, 'error');
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -345,18 +380,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const payload = {
-            alamat:       inputAlamat.value.trim(),
-            tautan_peta:  inputPeta.value.trim(),
-            hari_mulai:   selectHariMulai.value || null,
-            hari_selesai: selectHariSelesai.value || null,
-            jam_buka:     inputJamBuka.value.trim() ? formatWaktuNormal(inputJamBuka.value) : null,
-            jam_tutup:    inputJamTutup.value.trim() ? formatWaktuNormal(inputJamTutup.value) : null,
-            whatsapp:     inputWhatsapp.value.trim(),
-            instagram:    bersihkanUsername(inputInstagram.value) || null,
-            tiktok:       bersihkanUsername(inputTiktok.value) || null,
-            facebook:     bersihkanUsername(inputFacebook.value) || null,
-            tagline:      inputTagline.value.trim() || null,
-            tentang:      inputTentang.value.trim() || null
+            alamat:         inputAlamat.value.trim(),
+            tautan_peta:    inputPeta.value.trim(),
+            hari_awal:      parseInt(selectHariMulai.value, 10),
+            hari_akhir:     parseInt(selectHariSelesai.value, 10),
+            jam_buka:       formatWaktuKirim(inputJamBuka.value),
+            jam_tutup:      formatWaktuKirim(inputJamTutup.value),
+            nomor_whatsapp: inputWhatsapp.value.trim(),
+            instagram:      bersihkanUsername(inputInstagram.value) || null,
+            tiktok:         bersihkanUsername(inputTiktok.value) || null,
+            facebook:       bersihkanUsername(inputFacebook.value) || null,
+            tagline:        inputTagline.value.trim() || null,
+            tentang:        inputTentang.value.trim() || null
         };
 
         btnSimpan.disabled = true;
@@ -370,11 +405,16 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             const json = await resp.json().catch(function () { return {}; });
             if (!resp.ok) {
-                throw new Error(json.message || 'Gagal menyimpan konten web.');
+                // BE mengembalikan 422 dengan field → tampilkan di field terkait
+                if (resp.status === 422 && json.field) {
+                    tanganiErrorField(json.field, json.message || 'Input tidak valid.');
+                    return;
+                }
+                throw new Error(json.message || 'Info usaha gagal disimpan. Silakan coba lagi');
             }
-            tampilkanNotifikasi(json.message || 'Konten web berhasil disimpan.', 'berhasil');
+            tampilkanNotifikasi(json.message || 'Info usaha berhasil disimpan.', 'berhasil');
         } catch (err) {
-            tampilkanNotifikasi(err.message || 'Terjadi kesalahan saat menyimpan.', 'error');
+            tampilkanNotifikasi(err.message || 'Info usaha gagal disimpan. Silakan coba lagi', 'error');
         } finally {
             btnSimpan.disabled = false;
             btnSimpan.textContent = 'Simpan';

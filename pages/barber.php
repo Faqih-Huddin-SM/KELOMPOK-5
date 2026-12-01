@@ -125,7 +125,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div id="barberBannerErrorTambah" class="barber-modal-banner-error" hidden>
-            Profil gagal disimpan. Silakan coba lagi.
+            Profil gagal disimpan. Silakan coba lagi
         </div>
 
         <form id="formTambahBarber" novalidate>
@@ -134,13 +134,16 @@ include __DIR__ . '/../includes/header.php';
                 <!-- Foto -->
                 <div class="barber-foto-row">
                     <div class="barber-foto-preview" id="previewFotoTambah" aria-label="Pratinjau foto barber">
-                        <span id="inisialTambah">?</span>
+                        <span id="inisialTambah">B</span>
                         <img id="imgPreviewTambah" src="" alt="Foto barber" hidden>
                     </div>
                     <div class="barber-foto-actions">
                         <span class="barber-foto-label">Foto Barber</span>
-                        <label for="inputFotoTambah" class="btn-unggah-foto">Unggah Foto</label>
-                        <input type="file" id="inputFotoTambah" name="foto_barber" accept="image/jpeg,image/png" hidden>
+                        <div class="barber-foto-btn-row">
+                            <label for="inputFotoTambah" class="btn-unggah-foto">Unggah Foto</label>
+                            <input type="file" id="inputFotoTambah" name="foto_barber" hidden>
+                            <span class="barber-foto-namafile" id="namaFileTambah"></span>
+                        </div>
                         <p class="barber-modal-hint">JPG atau PNG, maksimal 10 MB.</p>
                         <p class="barber-modal-hint">Bila kosong, halaman publik memakai inisial.</p>
                     </div>
@@ -148,7 +151,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <!-- Nama -->
                 <div class="barber-modal-group">
-                    <label for="tambahNama"><strong>Nama</strong></label>
+                    <label for="tambahNama"><strong>Nama <span style="color:#D64545;" aria-hidden="true">*</span></strong></label>
                     <input type="text" id="tambahNama" name="nama" maxlength="100" placeholder="Masukkan nama barber">
                     <span id="errorTambahNama" class="barber-field-error"></span>
                     <small class="barber-modal-hint">Maksimal 100 karakter</small>
@@ -173,7 +176,7 @@ include __DIR__ . '/../includes/header.php';
                 <!-- Spesialisasi -->
                 <div class="barber-modal-group">
                     <label for="tambahSpesialisasi"><strong>Spesialisasi (opsional)</strong></label>
-                    <input type="text" id="tambahSpesialisasi" name="spesialisasi" maxlength="100" placeholder="Contoh: Fade, Pompadour">
+                    <input type="text" id="tambahSpesialisasi" name="spesialisasi" placeholder="Contoh: Fade, Pompadour">
                     <span id="errorTambahSpesialisasi" class="barber-field-error"></span>
                     <small class="barber-modal-hint">Maksimal 100 karakter</small>
                 </div>
@@ -201,7 +204,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div id="barberBannerErrorUbah" class="barber-modal-banner-error" hidden>
-            Profil gagal disimpan. Silakan coba lagi.
+            Profil gagal disimpan. Silakan coba lagi
         </div>
 
         <form id="formUbahProfil" novalidate>
@@ -219,7 +222,7 @@ include __DIR__ . '/../includes/header.php';
                         <span class="barber-foto-label">Foto Barber (opsional)</span>
                         <div class="barber-foto-btn-row">
                             <label for="inputFotoUbah" class="btn-unggah-foto">Ganti Foto</label>
-                            <input type="file" id="inputFotoUbah" name="foto_barber" accept="image/jpeg,image/png" hidden>
+                            <input type="file" id="inputFotoUbah" name="foto_barber" hidden>
                             <button type="button" class="btn-hapus-foto" id="btnHapusFoto">Hapus Foto</button>
                             <span class="barber-foto-namafile" id="namaFileUbah"></span>
                         </div>
@@ -230,7 +233,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <!-- Nama -->
                 <div class="barber-modal-group">
-                    <label for="ubahNama"><strong>Nama</strong></label>
+                    <label for="ubahNama"><strong>Nama <span style="color:#D64545;" aria-hidden="true">*</span></strong></label>
                     <input type="text" id="ubahNama" name="nama" maxlength="100" placeholder="Masukkan nama barber">
                     <span id="errorUbahNama" class="barber-field-error"></span>
                 </div>
@@ -253,7 +256,7 @@ include __DIR__ . '/../includes/header.php';
                 <!-- Spesialisasi -->
                 <div class="barber-modal-group">
                     <label for="ubahSpesialisasi"><strong>Spesialisasi <span style="font-weight:400;color:var(--text-secondary)">(opsional)</span></strong></label>
-                    <input type="text" id="ubahSpesialisasi" name="spesialisasi" maxlength="100" placeholder="Contoh: Fade, Pompadour">
+                    <input type="text" id="ubahSpesialisasi" name="spesialisasi" placeholder="Contoh: Fade, Pompadour">
                     <span id="errorUbahSpesialisasi" class="barber-field-error"></span>
                     <small class="barber-modal-hint">Maksimal 100 karakter</small>
                 </div>
@@ -313,6 +316,6 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<script src="/KELOMPOK-5/assets/js/barber.js?v=10"></script>
+<script src="/KELOMPOK-5/assets/js/barber.js?v=18"></script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
