@@ -713,7 +713,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrTambah) bannerErrTambah.hidden = false;
+                return;
+            }
 
             btnSimpanTambah.disabled = true;
             btnSimpanTambah.textContent = 'Menyimpan...';
@@ -742,6 +745,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (err) {
                 if (/username/i.test(err.message || '')) {
                     setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                    if (bannerErrTambah) bannerErrTambah.hidden = false;
                     tampilkanNotifikasi('Username sudah dipakai', 'error');
                 } else {
                     if (bannerErrTambah) bannerErrTambah.hidden = false;
@@ -939,7 +943,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrUbah) bannerErrUbah.hidden = false;
+                return;
+            }
 
             btnSimpanUbah.disabled = true;
             btnSimpanUbah.textContent = 'Menyimpan...';
@@ -1042,12 +1049,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function konfirmasiToggle(barber, aktifBaru) {
         const namaBarber = barber.nama || 'barber ini';
+        const namaJudul = namaBarber.length > 40
+            ? namaBarber.substring(0, 40) + '...'
+            : namaBarber;
         const judul = aktifBaru
-            ? `Aktifkan akun ${namaBarber}?`
-            : `Nonaktifkan akun ${namaBarber}?`;
+            ? `Aktifkan akun ${namaJudul}?`
+            : `Nonaktifkan akun ${namaJudul}?`;
+        const namaPesan = namaBarber.length > 50
+            ? namaBarber.substring(0, 50) + '...'
+            : namaBarber;
         const pesan = aktifBaru
-            ? `${namaBarber} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
-            : `${namaBarber} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
+            ? `${namaPesan} akan bisa login kembali dan namanya muncul di pilihan nama barber.`
+            : `${namaPesan} tidak akan bisa login dan namanya hilang dari pilihan Nama Barber. Riwayat transaksi tetap tersimpan.`;
         const teksKonfirmasi = aktifBaru ? 'Ya, aktif' : 'Ya, Nonaktifkan';
 
         const setuju = await katajiKonfirmasi({

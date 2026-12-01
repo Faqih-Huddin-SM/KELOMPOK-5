@@ -125,7 +125,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div id="barberBannerErrorTambah" class="barber-modal-banner-error" hidden>
-            Profil gagal disimpan. Silakan coba lagi.
+            Profil gagal disimpan. Silakan coba lagi
         </div>
 
         <form id="formTambahBarber" novalidate>
@@ -204,7 +204,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div id="barberBannerErrorUbah" class="barber-modal-banner-error" hidden>
-            Profil gagal disimpan. Silakan coba lagi.
+            Profil gagal disimpan. Silakan coba lagi
         </div>
 
         <form id="formUbahProfil" novalidate>
@@ -316,6 +316,6 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<script src="/KELOMPOK-5/assets/js/barber.js?v=16"></script>
+<script src="/KELOMPOK-5/assets/js/barber.js?v=18"></script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
