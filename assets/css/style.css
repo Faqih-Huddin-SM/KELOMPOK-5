@@ -432,6 +432,47 @@ body:has(.login-page) main.container {
     border-radius: 4px;
 }
 
+.app-sidebar--owner {
+    overflow-y: hidden;
+}
+
+.app-sidebar--owner .sidebar-menu {
+    min-height: 0;
+}
+
+.app-sidebar--owner .sidebar-bottom {
+    flex-shrink: 0;
+}
+
+@media (max-height: 700px) {
+    .app-sidebar--owner .sidebar-logo {
+        padding-top: 16px;
+        padding-bottom: 10px;
+    }
+
+    .app-sidebar--owner .sidebar-brand-link img {
+        width: 88px;
+        height: 88px;
+    }
+
+    .app-sidebar--owner .sidebar-menu {
+        justify-content: space-between;
+        gap: 3px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .app-sidebar--owner .sidebar-link {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .app-sidebar--owner .sidebar-bottom {
+        padding-top: 10px;
+        padding-bottom: 12px;
+    }
+}
+
 /* Logo & Brand */
 .sidebar-logo {
     padding: 22px 14px 14px;

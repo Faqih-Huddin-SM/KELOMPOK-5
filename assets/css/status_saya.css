@@ -163,6 +163,7 @@
     font-weight: 500;
     color: #292929;
     line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 .status-badge-aktif {
