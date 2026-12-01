@@ -16,11 +16,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const AVATAR_BG         = '#B9BCFF';
     const AVATAR_COLOR      = '#17186B';
     const MAX_FOTO_BYTES    = 10 * 1024 * 1024; // 10 MB
+    const ERROR_TIMEOUT_MS  = 3000; // Pesan error hilang otomatis setelah 3 detik
 
     // State
     let filterAktif         = 'semua';
     let daftarBarber        = [];
     let notifTimer          = null;
+    const fieldErrorTimers  = new WeakMap();
+    const bannerErrorTimers = new WeakMap();
     let kataKunci           = '';   // kata kunci pencarian
     let halamanAktif        = 1;    // pagination
     let perHalaman          = 10;
@@ -168,27 +171,52 @@ document.addEventListener('DOMContentLoaded', function () {
     function tampilkanNotifikasi(pesan, jenis) {
         if (!notifikasi) return;
         clearTimeout(notifTimer);
+        const isError = jenis === 'error' || jenis === 'gagal';
         notifikasi.className = 'transaction-success';
-        if (jenis === 'error' || jenis === 'gagal') {
+        if (isError) {
             notifikasi.classList.add('transaction-error');
         }
         notifikasi.textContent = pesan;
         notifikasi.classList.add('show');
         notifTimer = setTimeout(function () {
             notifikasi.classList.remove('show');
-        }, 3500);
+        }, isError ? ERROR_TIMEOUT_MS : 3500);
     }
 
     function setFieldError(inputEl, errEl, pesan) {
         if (!inputEl || !errEl) return;
+        clearTimeout(fieldErrorTimers.get(errEl));
         inputEl.classList.add('is-invalid');
         errEl.textContent = pesan;
+        const timer = setTimeout(function () {
+            clearFieldError(inputEl, errEl);
+        }, ERROR_TIMEOUT_MS);
+        fieldErrorTimers.set(errEl, timer);
     }
 
     function clearFieldError(inputEl, errEl) {
         if (!inputEl || !errEl) return;
+        clearTimeout(fieldErrorTimers.get(errEl));
+        fieldErrorTimers.delete(errEl);
         inputEl.classList.remove('is-invalid');
         errEl.textContent = '';
+    }
+
+    function showBannerError(bannerEl) {
+        if (!bannerEl) return;
+        clearTimeout(bannerErrorTimers.get(bannerEl));
+        bannerEl.hidden = false;
+        const timer = setTimeout(function () {
+            hideBannerError(bannerEl);
+        }, ERROR_TIMEOUT_MS);
+        bannerErrorTimers.set(bannerEl, timer);
+    }
+
+    function hideBannerError(bannerEl) {
+        if (!bannerEl) return;
+        clearTimeout(bannerErrorTimers.get(bannerEl));
+        bannerErrorTimers.delete(bannerEl);
+        bannerEl.hidden = true;
     }
 
     function setLoading(aktif) {
@@ -552,41 +580,34 @@ document.addEventListener('DOMContentLoaded', function () {
         // Reset form tambah
         if (formTambah) {
             formTambah.reset();
-            [errTambahNama, errTambahUsername, errTambahPassword, errTambahSpes].forEach(function (el) {
-                if (el) el.textContent = '';
-            });
-            [tambahNama, tambahUsername, tambahPassword, tambahSpesialisasi].forEach(function (el) {
-                if (el) el.classList.remove('is-invalid');
-            });
+            clearFieldError(tambahNama, errTambahNama);
+            clearFieldError(tambahUsername, errTambahUsername);
+            clearFieldError(tambahPassword, errTambahPassword);
+            clearFieldError(tambahSpesialisasi, errTambahSpes);
             imgPreviewTambah.hidden = true;
             imgPreviewTambah.src = '';
             inisialTambah.textContent = 'B';
             inisialTambah.hidden = false;
             isiNamaFile('namaFileTambah', '');
-            if (bannerErrTambah) bannerErrTambah.hidden = true;
+            hideBannerError(bannerErrTambah);
         }
         // Reset form ubah
         if (formUbah) {
             formUbah.reset();
-            [errUbahNama, errUbahSpes].forEach(function (el) {
-                if (el) el.textContent = '';
-            });
-            [ubahNama, ubahSpesialisasi].forEach(function (el) {
-                if (el) el.classList.remove('is-invalid');
-            });
+            clearFieldError(ubahNama, errUbahNama);
+            clearFieldError(ubahSpesialisasi, errUbahSpes);
             imgPreviewUbah.hidden = true;
             imgPreviewUbah.src = '';
             inisialUbah.textContent = 'B';
             inisialUbah.hidden = false;
             isiNamaFile('namaFileUbah', '');
             perbaruiTombolHapusFoto(false);
-            if (bannerErrUbah) bannerErrUbah.hidden = true;
+            hideBannerError(bannerErrUbah);
         }
         // Reset form reset pw
         if (formReset) {
             formReset.reset();
-            if (errResetPassword) errResetPassword.textContent = '';
-            if (resetPasswordBaru) resetPasswordBaru.classList.remove('is-invalid');
+            clearFieldError(resetPasswordBaru, errResetPassword);
         }
     }
 
@@ -657,13 +678,11 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
 
             // Hapus error lama
-            [errTambahNama, errTambahUsername, errTambahPassword, errTambahSpes].forEach(function (el) {
-                if (el) el.textContent = '';
-            });
-            [tambahNama, tambahUsername, tambahPassword, tambahSpesialisasi].forEach(function (el) {
-                if (el) el.classList.remove('is-invalid');
-            });
-            if (bannerErrTambah) bannerErrTambah.hidden = true;
+            clearFieldError(tambahNama, errTambahNama);
+            clearFieldError(tambahUsername, errTambahUsername);
+            clearFieldError(tambahPassword, errTambahPassword);
+            clearFieldError(tambahSpesialisasi, errTambahSpes);
+            hideBannerError(bannerErrTambah);
 
             const nama = tambahNama.value.trim();
             const username = tambahUsername.value.trim();
@@ -688,7 +707,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 return String(b.username || '').trim().toLowerCase() === username.toLowerCase();
             })) {
                 setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
-                tampilkanNotifikasi('Username sudah dipakai', 'error');
                 valid = false;
             }
 
@@ -714,7 +732,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (!valid) {
-                if (bannerErrTambah) bannerErrTambah.hidden = false;
+                showBannerError(bannerErrTambah);
                 return;
             }
 
@@ -745,10 +763,9 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (err) {
                 if (/username/i.test(err.message || '')) {
                     setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
-                    if (bannerErrTambah) bannerErrTambah.hidden = false;
-                    tampilkanNotifikasi('Username sudah dipakai', 'error');
+                    showBannerError(bannerErrTambah);
                 } else {
-                    if (bannerErrTambah) bannerErrTambah.hidden = false;
+                    showBannerError(bannerErrTambah);
                     tampilkanNotifikasi(err.message, 'error');
                 }
             } finally {
@@ -911,9 +928,9 @@ document.addEventListener('DOMContentLoaded', function () {
         formUbah.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            [errUbahNama, errUbahSpes].forEach(function (el) { if (el) el.textContent = ''; });
-            [ubahNama, ubahSpesialisasi].forEach(function (el) { if (el) el.classList.remove('is-invalid'); });
-            if (bannerErrUbah) bannerErrUbah.hidden = true;
+            clearFieldError(ubahNama, errUbahNama);
+            clearFieldError(ubahSpesialisasi, errUbahSpes);
+            hideBannerError(bannerErrUbah);
 
             const idUser = ubahIdUser.value;
             const nama = ubahNama.value.trim();
@@ -944,7 +961,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (!valid) {
-                if (bannerErrUbah) bannerErrUbah.hidden = false;
+                showBannerError(bannerErrUbah);
                 return;
             }
 
@@ -972,7 +989,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 tampilkanNotifikasi(result.message || 'Profil berhasil diperbarui.', 'berhasil');
                 await muatBarber();
             } catch (err) {
-                if (bannerErrUbah) bannerErrUbah.hidden = false;
+                showBannerError(bannerErrUbah);
                 tampilkanNotifikasi(err.message, 'error');
             } finally {
                 btnSimpanUbah.disabled = false;
@@ -1011,8 +1028,7 @@ document.addEventListener('DOMContentLoaded', function () {
         formReset.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            if (errResetPassword) errResetPassword.textContent = '';
-            if (resetPasswordBaru) resetPasswordBaru.classList.remove('is-invalid');
+            clearFieldError(resetPasswordBaru, errResetPassword);
 
             const idUser = resetIdUser.value;
             const pw = resetPasswordBaru.value;

@@ -31,6 +31,21 @@
         });
     }
 
+    function aturMenuLokasiHeader(tampil) {
+        const selectors = [
+            '[data-nav="lokasi"]',
+            '[data-menu="lokasi"]',
+            'a[href="#lokasi"]',
+            'a[href="#kunjungi"]',
+            '#menuLokasi'
+        ];
+        selectors.forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) {
+                el.hidden = !tampil;
+            });
+        });
+    }
+
     function setLinkTampil(linkEl, textEl, dataObj, formatText) {
         if (!linkEl || !textEl) return;
         if (!dataObj || !dataObj.username || !dataObj.url) {
@@ -44,6 +59,7 @@
 
     function renderInfoUsaha(data) {
         const secTentang  = document.getElementById('tentang');
+        const txtTagline  = document.getElementById('kwpTaglineTeks');
         const txtTentang  = document.getElementById('kwpTentangTeks');
         const secKunjungi = document.getElementById('kunjungi');
         const waFloat     = document.getElementById('kwpWaFloat');
@@ -51,14 +67,26 @@
         // Jika info usaha belum pernah diisi (data === null), sembunyikan seluruh blok tanpa celah
         if (!data || typeof data !== 'object') {
             if (secTentang) secTentang.hidden = true;
+            if (txtTagline) txtTagline.hidden = true;
             if (secKunjungi) secKunjungi.hidden = true;
             if (waFloat) waFloat.hidden = true;
             aturMenuTentangHeader(false);
+            aturMenuLokasiHeader(false);
             return;
         }
 
         // 1. Bagian Tentang Kami & Menu Tentang di header
         const teksTentang = typeof data.tentang === 'string' ? data.tentang.trim() : '';
+        const teksTagline = typeof data.tagline === 'string' ? data.tagline.trim() : '';
+        if (txtTagline) {
+            if (teksTagline) {
+                txtTagline.textContent = teksTagline;
+                txtTagline.hidden = false;
+            } else {
+                txtTagline.textContent = '';
+                txtTagline.hidden = true;
+            }
+        }
         if (teksTentang) {
             if (txtTentang) txtTentang.textContent = teksTentang;
             if (secTentang) secTentang.hidden = false;
@@ -69,6 +97,7 @@
         }
 
         // 2. Bagian Kunjungi Kami (Lokasi & Kontak)
+        aturMenuLokasiHeader(true);
         if (secKunjungi) {
             secKunjungi.hidden = false;
         }
@@ -155,6 +184,8 @@
             const json = await resp.json().catch(function () { return {}; });
             if (!resp.ok || !json.success) {
                 renderInfoUsaha(null);
+                renderNavbar(null);
+                renderFooter(null);
                 return;
             }
             renderInfoUsaha(json.data || null);
@@ -162,6 +193,8 @@
             renderFooter(json.data || null);
         } catch (err) {
             renderInfoUsaha(null);
+            renderNavbar(null);
+            renderFooter(null);
         }
     }
 
