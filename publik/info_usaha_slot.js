@@ -23,6 +23,32 @@
         return username.replace(/^@/, '');
     }
 
+    function buatUrlEmbedPeta(tautanPeta, alamat) {
+        const url = typeof tautanPeta === 'string' ? tautanPeta.trim() : '';
+        if (url) {
+            if (/google\.[a-z.]+\/maps\/embed/i.test(url)) {
+                return url;
+            }
+            const mCoord = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+            if (mCoord) {
+                return 'https://maps.google.com/maps?q=' + mCoord[1] + ',' + mCoord[2] + '&z=16&output=embed';
+            }
+            const mQ = url.match(/[?&](?:q|query)=([^&]+)/);
+            if (mQ && mQ[1]) {
+                return 'https://maps.google.com/maps?q=' + mQ[1] + '&z=16&output=embed';
+            }
+            const mPlace = url.match(/\/maps\/place\/([^/@?]+)/i);
+            if (mPlace && mPlace[1]) {
+                return 'https://maps.google.com/maps?q=' + mPlace[1] + '&z=16&output=embed';
+            }
+        }
+        const adr = typeof alamat === 'string' ? alamat.trim() : '';
+        if (adr) {
+            return 'https://maps.google.com/maps?q=' + encodeURIComponent(adr) + '&z=16&output=embed';
+        }
+        return '';
+    }
+
     /* ---- RENDER SLOT INFO USAHA (#slotInfoUsaha) ---- */
     function renderSlot(data) {
         const slot = document.getElementById('slotInfoUsaha');
@@ -30,33 +56,58 @@
 
         // ── Section #tentang (sudah ada di publik.php, hidden by default) ──
         const sekTentang = document.getElementById('tentang');
-        if (!data || !data.tentang || !data.tentang.trim()) {
-            // Sembunyikan jika tidak ada data atau teks tentang kosong
+        const teksTentang = data && typeof data.tentang === 'string' ? data.tentang.trim() : '';
+        const teksTagline = data && typeof data.tagline === 'string' ? data.tagline.trim() : '';
+
+        if (!teksTentang) {
             if (sekTentang) sekTentang.hidden = true;
-        } else {
-            // Isi & tampilkan section tentang yang sudah ada
-            if (sekTentang) {
-                const pIsi = sekTentang.querySelector('.isi');
-                if (pIsi) {
-                    pIsi.style.whiteSpace = 'pre-line';
-                    pIsi.textContent = data.tentang;
+        } else if (sekTentang) {
+            const pIsi = sekTentang.querySelector('.isi');
+            if (pIsi) {
+                pIsi.style.whiteSpace = 'pre-line';
+                pIsi.textContent = teksTentang;
+            }
+            const kutip = sekTentang.querySelector('.kutip');
+            if (kutip) {
+                const kutipB = kutip.querySelector('b');
+                if (teksTagline && kutipB) {
+                    kutipB.textContent = teksTagline;
+                    kutip.hidden = false;
+                } else {
+                    kutip.hidden = true;
                 }
-                // Tagline (opsional) — sisipkan sebelum .isi jika belum ada
-                let pTagline = sekTentang.querySelector('.tagline-teks');
-                if (data.tagline && data.tagline.trim()) {
-                    if (!pTagline) {
-                        pTagline = document.createElement('p');
-                        pTagline.className = 'tagline-teks';
-                        pTagline.style.cssText = 'margin-top:.6rem;font-style:italic;color:var(--ln,#B9BCFF);';
-                        if (pIsi) sekTentang.querySelector('.wrap').insertBefore(pTagline, pIsi);
-                    }
-                    pTagline.textContent = data.tagline;
-                } else if (pTagline) {
-                    pTagline.remove();
-                }
-                sekTentang.hidden = false;
+            }
+            sekTentang.hidden = false;
+        }
+
+        // ── Sinkronkan tagline & ikon sosmed di footer ──
+        const footTag = document.querySelector('.fsos .tag');
+        if (footTag) {
+            if (teksTagline) {
+                footTag.textContent = teksTagline;
+                footTag.hidden = false;
+            } else {
+                footTag.hidden = true;
             }
         }
+        const footSos = {
+            'WhatsApp':  data && data.whatsapp_link ? data.whatsapp_link : '',
+            'Instagram': data && data.instagram && data.instagram.url ? data.instagram.url : '',
+            'TikTok':    data && data.tiktok && data.tiktok.url ? data.tiktok.url : '',
+            'Facebook':  data && data.facebook && data.facebook.url ? data.facebook.url : '',
+        };
+        Object.keys(footSos).forEach(function (label) {
+            const a = document.querySelector('.ikons a[aria-label="' + label + '"]');
+            if (!a) return;
+            if (footSos[label]) {
+                a.setAttribute('href', footSos[label]);
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+                a.style.display = '';
+            } else {
+                a.style.display = 'none';
+            }
+        });
 
         // ── Menu Tentang & Lokasi di navbar ──
         const adaTentang = !!(data && data.tentang && data.tentang.trim());
@@ -70,24 +121,30 @@
         // Kalau data null (belum pernah diisi owner), kosongkan slot & sembunyikan menu
         if (!data) {
             slot.innerHTML = '';
+            const waAda = document.getElementById('kwpWaFloat');
+            if (waAda) waAda.remove();
             return;
         }
 
+        const trim = function (v) { return typeof v === 'string' ? v.trim() : ''; };
         const punya = {
-            alamat:    data.alamat,
-            jam:       data.jam_buka && data.jam_buka.nama_hari_awal,
-            wa:        data.nomor_whatsapp && data.whatsapp_link,
-            ig:        data.instagram && data.instagram.username,
-            tt:        data.tiktok    && data.tiktok.username,
-            fb:        data.facebook  && data.facebook.username,
-            peta:      data.tautan_peta,
+            alamat: trim(data.alamat),
+            jam:    data.jam_buka && trim(data.jam_buka.nama_hari_awal) && trim(data.jam_buka.nama_hari_akhir),
+            wa:     trim(data.nomor_whatsapp) && trim(data.whatsapp_link),
+            ig:     data.instagram && trim(data.instagram.username) && trim(data.instagram.url),
+            tt:     data.tiktok    && trim(data.tiktok.username)    && trim(data.tiktok.url),
+            fb:     data.facebook  && trim(data.facebook.username)  && trim(data.facebook.url),
+            peta:   trim(data.tautan_peta),
         };
 
         if (!document.getElementById('kwpSlotStyle')) {
             const s = document.createElement('style');
             s.id = 'kwpSlotStyle';
             s.textContent =
-                '#lokasi .peta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:190px;padding:24px;border-radius:22px;background:linear-gradient(145deg,#3B3DA8 0%,#1E2060 100%);border:1px solid rgba(185,188,255,0.16);text-decoration:none;color:#B9BCFF;margin:1.4rem 0;transition:transform .18s ease,border-color .18s ease;}' +
+                '#tentang[hidden]{display:none!important;}' +
+                '#lokasi .peta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:220px;padding:0;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#3B3DA8 0%,#1E2060 100%);border:1px solid rgba(185,188,255,0.16);text-decoration:none;color:#B9BCFF;margin:1.4rem 0;transition:transform .18s ease,border-color .18s ease;}' +
+                '#lokasi .peta--fallback{padding:24px;}' +
+                '#lokasi .peta iframe{width:100%;height:100%;min-height:220px;border:0;display:block;}' +
                 '#lokasi .peta:hover{transform:translateY(-2px);border-color:rgba(255,217,0,0.5);color:#fff;}' +
                 '#lokasi .kwp-info-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}' +
                 '#lokasi .kwp-info-badge{width:40px;height:40px;border-radius:50%;background:#1E2060;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#B9BCFF;}' +
@@ -99,21 +156,31 @@
                 '#lokasi .kwp-pil-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
                 '#lokasi .maps{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:1rem;padding:12px 20px;border-radius:999px;background:#FFD900;color:#0C0D2E;font-weight:700;text-decoration:none;transition:transform .15s ease,opacity .15s ease;}' +
                 '#lokasi .maps:hover{opacity:.94;transform:translateY(-1px);}' +
-                '@media(min-width:900px){#lokasi .lg{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:stretch;margin-top:1.4rem;}#lokasi .peta{margin:0;height:100%;}}';
+                '@media(min-width:900px){#lokasi .lg{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:stretch;margin-top:1.4rem;}#lokasi .lg.tanpa-peta{grid-template-columns:1fr;}#lokasi .peta{margin:0;height:100%;}}';
             document.head.appendChild(s);
         }
 
-        // ── Peta ──
+        // ── Peta (tampilkan iframe Google Maps real; kosong = tidak tampil) ──
+        const embedPeta = punya.peta ? buatUrlEmbedPeta(data.tautan_peta, data.alamat) : '';
         const htmlPeta = punya.peta
-            ? `<a class="peta" href="${esc(data.tautan_peta)}" target="_blank" rel="noopener noreferrer">
-                 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.82;">
-                   <rect x="3" y="3" width="18" height="18" rx="3"/>
-                   <circle cx="8.5" cy="8.5" r="1.5"/>
-                   <polyline points="21 15 16 10 5 21"/>
-                 </svg>
-                 <span style="font-size:.85rem;color:rgba(185,188,255,.9);">Peta Google Maps</span>
-               </a>`
-            : '<div class="peta" style="color:var(--ln);opacity:.5;">Peta belum tersedia</div>';
+            ? (embedPeta
+                ? `<div class="peta">
+                     <iframe
+                       src="${esc(embedPeta)}"
+                       title="Peta Lokasi Kataji Barbershop"
+                       loading="lazy"
+                       referrerpolicy="no-referrer-when-downgrade"
+                       allowfullscreen></iframe>
+                   </div>`
+                : `<a class="peta peta--fallback" href="${esc(data.tautan_peta)}" target="_blank" rel="noopener noreferrer">
+                     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.82;">
+                       <rect x="3" y="3" width="18" height="18" rx="3"/>
+                       <circle cx="8.5" cy="8.5" r="1.5"/>
+                       <polyline points="21 15 16 10 5 21"/>
+                     </svg>
+                     <span style="font-size:.85rem;color:rgba(185,188,255,.9);">Peta Google Maps</span>
+                   </a>`)
+            : '';
 
         // ── Alamat & Jam ──
         const htmlAlamat = punya.alamat
@@ -141,7 +208,7 @@
         if (punya.wa) {
             pills.push(`<a class="pil" href="${esc(data.whatsapp_link)}" target="_blank" rel="noopener noreferrer">
                 <span class="kwp-pil-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M0.855469 15.664L2.18547 11.674C1.31286 10.1565 1.02131 8.37358 1.36508 6.65712C1.70886 4.94067 2.66453 3.40757 4.05426 2.34313C5.44399 1.27868 7.17312 0.755399 8.91986 0.870656C10.6666 0.985913 12.312 1.73186 13.5498 2.96968C14.7876 4.2075 15.5336 5.85288 15.6488 7.59962C15.7641 9.34636 15.2408 11.0755 14.1764 12.4652C13.1119 13.855 11.5788 14.8106 9.86236 15.1544C8.14591 15.4982 6.36301 15.2066 4.84547 14.334L0.855469 15.664Z" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.03527 6.73399C5.03527 9.96399 8.45527 12.814 10.7353 12.054V10.344L9.02527 9.77399L8.26527 10.534C7.12527 10.059 6.36527 9.20399 5.98527 8.06399L6.74527 7.30399L6.17527 5.59399L4.65527 5.97399" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="kwp-pil-text">${esc(data.nomor_whatsapp)}</span>
               </a>`);
@@ -165,7 +232,7 @@
         if (punya.fb) {
             pills.push(`<a class="pil" href="${esc(data.facebook.url)}" target="_blank" rel="noopener noreferrer">
                 <span class="kwp-pil-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M15.1055 7.97998C15.1055 11.915 11.9155 15.105 7.98047 15.105C4.04544 15.105 0.855469 11.915 0.855469 7.97998C0.855469 4.04495 4.04544 0.85498 7.98047 0.85498C11.9155 0.85498 15.1055 4.04495 15.1055 7.97998Z" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6743 9.43235H9.53811V14.5699H7.42626V9.43235H6.66056V7.67865H7.42626V7.48105C7.42626 6.63301 7.66914 5.99081 8.15491 5.55445C8.64068 5.10985 9.35286 4.88755 10.2915 4.88755C10.4479 4.88755 10.5632 4.89166 10.6373 4.8999V6.69065C10.2338 6.66595 9.94978 6.72358 9.78511 6.86355C9.62044 7.00351 9.53811 7.25463 9.53811 7.6169V7.67865H10.6743V9.43235Z" fill="currentColor"/></svg>
                 </span>
                 <span class="kwp-pil-text">@${esc(bersih(data.facebook.username))}</span>
               </a>`);
@@ -179,13 +246,22 @@
                </a>`
             : '';
 
+        // Jika semua kolom Kunjungi Kami kosong, jangan tampilkan blok #lokasi maupun menu Lokasi
+        if (!htmlPeta && !htmlAlamat && !htmlJam && pills.length === 0 && !htmlMaps) {
+            slot.innerHTML = '';
+            document.querySelectorAll('a[href="#lokasi"]').forEach(function (el) {
+                el.style.display = 'none';
+            });
+            return;
+        }
+
         // ── Bagian KUNJUNGI KAMI ──
         const htmlKunjungi = `
 <section class="blok biru tex" id="lokasi">
   <div class="wrap">
     <small class="kicker">KUNJUNGI KAMI</small>
     <h2>Lokasi &amp; Kontak</h2>
-    <div class="lg">
+    <div class="lg${punya.peta ? '' : ' tanpa-peta'}">
       ${htmlPeta}
       <div class="lk">
         ${htmlAlamat}

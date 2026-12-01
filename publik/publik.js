@@ -64,7 +64,7 @@
     const ikon = '<svg viewBox="0 0 24 24" fill="none" stroke="#8D90D8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-4 4 3 3-2 4 3"/></svg>';
     HERO_SLIDES.forEach((s, n) => {
       const d = el('div', 'slide' + (n ? '' : ' on'));
-      d.innerHTML = ikon; d.append(el('span', '', 'Foto carousel ' + (n + 1) + ' · isi dengan foto Kataji'));
+      d.innerHTML = ikon; d.append(el('span', '', 'Foto carousel ' + (n + 1) + ' Â· isi dengan foto Kataji'));
       const im = new Image(); im.alt = s.alt || ''; im.src = BASE + s.src;
       im.onload = () => { d.querySelector('svg').style.display = 'none'; d.querySelector('span').style.display = 'none'; d.prepend(im); };
       wadah.append(d);
