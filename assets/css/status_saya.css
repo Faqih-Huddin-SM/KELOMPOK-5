@@ -155,6 +155,7 @@
     font-weight: 800;
     color: #1A1A1A;
     line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .status-info-spec {

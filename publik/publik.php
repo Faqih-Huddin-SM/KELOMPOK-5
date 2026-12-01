@@ -112,8 +112,24 @@
   </div>
 </section>
 
-<!-- SLOT DI BAWAH LAYANAN (kartu 6.6): diisi oleh info_usaha_slot.js; kosong bila belum diisi -->
-<div class="slot" id="slotInfoUsaha"></div>
+<!-- SLOT DI BAWAH LAYANAN (kartu 6.6): blok info usaha. Isi di bawah hanyalah tampilan desain. -->
+<div class="slot" id="slotInfoUsaha">
+  <section class="blok biru tex" id="lokasi">
+    <div class="wrap">
+      <small class="kicker">KUNJUNGI KAMI</small>
+      <h2>Lokasi &amp; Kontak</h2>
+      <div class="lg">
+        <div class="peta">Peta Google Maps</div>
+        <div class="lk">
+          <p class="info"><b>Alamat</b>Jl. Contoh Raya No. 12, Kel. Contoh, Kec. Contoh, Kota Contoh</p>
+          <p class="info"><b>Jam Buka</b>Senin sampai Minggu, 10.00 sampai 21.00</p>
+          <a class="pil" href="#">08123456789</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji.barber</a>
+          <a class="maps" href="#">Buka di Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer class="foot">
