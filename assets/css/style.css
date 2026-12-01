@@ -9532,6 +9532,11 @@ body.barber-modal-open {
     cursor: not-allowed;
 }
 
+#modalResetPassword .barber-btn-batal,
+#modalResetPassword .barber-btn-simpan {
+    border-radius: 6px;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .barber-heading-row {
