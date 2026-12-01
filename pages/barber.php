@@ -125,7 +125,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div id="barberBannerErrorTambah" class="barber-modal-banner-error" hidden>
-            Profil gagal disimpan. Silakan coba lagi.
+            Profil gagal disimpan. Silakan coba lagi
         </div>
 
         <form id="formTambahBarber" novalidate>
