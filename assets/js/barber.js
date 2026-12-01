@@ -713,7 +713,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 valid = false;
             }
 
-            if (!valid) return;
+            if (!valid) {
+                if (bannerErrTambah) bannerErrTambah.hidden = false;
+                return;
+            }
 
             btnSimpanTambah.disabled = true;
             btnSimpanTambah.textContent = 'Menyimpan...';
@@ -742,6 +745,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (err) {
                 if (/username/i.test(err.message || '')) {
                     setFieldError(tambahUsername, errTambahUsername, 'Username sudah dipakai');
+                    if (bannerErrTambah) bannerErrTambah.hidden = false;
                     tampilkanNotifikasi('Username sudah dipakai', 'error');
                 } else {
                     if (bannerErrTambah) bannerErrTambah.hidden = false;

@@ -61,12 +61,12 @@
 <linearGradient id="gBayang" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0C0D2E" stop-opacity=".65"/><stop offset=".7" stop-color="#0C0D2E" stop-opacity=".05"/><stop offset="1" stop-color="#0C0D2E" stop-opacity="0"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="#fff"/><rect width="100%" height="100%" fill="url(#pTiang)"/><rect width="100%" height="100%" fill="url(#gBayang)"/></svg>
 
-<!-- TENTANG: tampilan saja, isi dikerjakan kartu 6.6 -->
-<section class="blok gelap tex" id="tentang">
+<!-- TENTANG: diisi oleh info_usaha_slot.js (kartu 6.6.5); disembunyikan secara default -->
+<section class="blok gelap tex" id="tentang" hidden>
   <div class="wrap">
     <small class="kicker">TENTANG KAMI</small>
     <h2>Tentang Kataji</h2>
-    <p class="isi">Kataji Barbershop hadir untuk memberi potongan rapi dengan pelayanan yang ramah. Barber kami berpengalaman dari gaya klasik hingga modern, dan kami selalu menjaga kebersihan alat serta kenyamanan Anda selama di kursi cukur.</p>
+    <p class="isi"></p>
   </div>
 </section>
 
