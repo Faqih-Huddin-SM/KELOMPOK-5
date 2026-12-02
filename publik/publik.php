@@ -40,8 +40,11 @@
   </nav>
 </header>
 
+<!-- lapisan gelap saat menu HP terbuka (klik untuk menutup) -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
 <!-- BANNER BATAS LAJU (429): teks diisi dari message respons BE -->
-<div class="banner" id="banner" hidden role="alert"><div class="catatan terang baris satu"><i class="tp r"></i><div class="ik jam"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#D64545"/><circle cx="24" cy="27" r="11" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 21v6l4 3M20 12h8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><p id="bannerTeks">Terlalu banyak permintaan. Silakan coba lagi sebentar lagi</p></div></div>
+<div class="banner" id="banner" hidden role="alert"><div class="catatan terang baris satu"><i class="tp r"></i><div class="ik jam"><svg viewBox="33.80 117.38 44.45 44.45" fill="none" style="width:2.7rem;height:2.7rem"><path d="M56.4493 159.607C67.4926 159.375 76.2574 150.235 76.026 139.192C75.7947 128.149 66.6549 119.384 55.6116 119.615C44.5683 119.847 35.8035 128.987 36.0348 140.03C36.2661 151.073 45.406 159.838 56.4493 159.607Z" fill="#D64545"/><path d="M65.0705 141.422C65.1746 146.392 61.2304 150.504 56.261 150.609C51.2915 150.713 47.1786 146.768 47.0745 141.799C46.9704 136.83 50.9145 132.717 55.884 132.613C60.8535 132.508 64.9664 136.453 65.0705 141.422Z" stroke-width="3" stroke-linecap="round" stroke="white"/><path d="M55.9468 135.612L56.0724 141.611L61.1342 144.505" stroke-width="3" stroke-linecap="round" stroke="white"/><path d="M58.6947 123.552L52.696 123.677L52.7798 127.676L58.7785 127.551L58.6947 123.552Z" fill="white"/></svg></div><p id="bannerTeks">Terlalu banyak permintaan. Silakan coba lagi sebentar lagi</p></div></div>
 
 <main>
 <!-- HERO CAROUSEL: daftar foto ada di publik.js (HERO_SLIDES) -->
@@ -112,24 +115,8 @@
   </div>
 </section>
 
-<!-- SLOT DI BAWAH LAYANAN (kartu 6.6): blok info usaha. Isi di bawah hanyalah tampilan desain. -->
-<div class="slot" id="slotInfoUsaha">
-  <section class="blok biru tex" id="lokasi">
-    <div class="wrap">
-      <small class="kicker">KUNJUNGI KAMI</small>
-      <h2>Lokasi &amp; Kontak</h2>
-      <div class="lg">
-        <div class="peta">Peta Google Maps</div>
-        <div class="lk">
-          <p class="info"><b>Alamat</b>Jl. Contoh Raya No. 12, Kel. Contoh, Kec. Contoh, Kota Contoh</p>
-          <p class="info"><b>Jam Buka</b>Senin sampai Minggu, 10.00 sampai 21.00</p>
-          <a class="pil" href="#">08123456789</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji_barber</a><a class="pil" href="#">@kataji.barber</a>
-          <a class="maps" href="#">Buka di Maps</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
+<!-- SLOT DI BAWAH LAYANAN (kartu 6.6): diisi oleh info_usaha_slot.js; kosong bila belum diisi -->
+<div class="slot" id="slotInfoUsaha"></div>
 </main>
 
 <footer class="foot">

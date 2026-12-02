@@ -121,7 +121,7 @@ h2{font-size:1.75rem;font-weight:700;line-height:1.2}
 .catatan .ik svg{width:7rem;height:4.8rem;margin:0 auto .9rem}
 .catatan p{font-size:1.1rem;line-height:1.4}
 .catatan.gagal p{color:#FFA9A9}
-.ombak{width:7rem;height:.8rem;margin:1rem auto 0}
+.ombak{width:7.4rem;height:1.1rem;margin:.9rem auto 0}
 .catatan.baris{display:flex;align-items:center;gap:1.4rem;text-align:left;padding:2.2rem 1.6rem}
 .catatan.baris .ik svg{margin:0;width:5.6rem;height:5.6rem;flex:none}
 .catatan.baris .ombak{display:none}
@@ -241,3 +241,17 @@ h2{font-size:2.3rem}
 .logo-f{width:3rem;height:3rem}.fbrand{gap:.45rem}.fbrand strong{font-size:1.2rem;padding-left:.2rem}.fbrand strong span{font-size:.92rem}
 .tag{font-size:.78rem}.fql a{font-size:.8rem}.fql h4{font-size:.85rem}
 }
+
+.kutip[hidden]{display:none!important}
+
+/* menu HP terbuka: halaman di belakang menggelap (seperti di Figma) */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(5,6,26,.62);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+.menu-buka .scrim{opacity:1;visibility:visible}
+.menu{transform-origin:top;animation:none}
+.menu.buka{animation:menuTurun .26s ease-out}
+@keyframes menuTurun{from{opacity:0;transform:translateY(-.6rem)}to{opacity:1;transform:none}}
+@media(min-width:900px){.scrim{display:none}}
+@media(prefers-reduced-motion:reduce){.scrim,.menu.buka{transition:none;animation:none}}
+
+/* tombol WA melayang (6.6) ikut tersembunyi saat menu HP terbuka */
+.menu-buka #kwpWaFloat{visibility:hidden}
