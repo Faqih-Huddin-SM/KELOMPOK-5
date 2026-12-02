@@ -307,13 +307,43 @@
     }
 
     /* ---- FETCH & RENDER ---- */
+    const REFRESH_MS = 5 * 60 * 1000;
+    let terakhirJson = null;
+    let ulang429 = null;
+
+    function tampilkanBanner429(pesan) {
+        const banner = document.getElementById('banner');
+        const bannerTeks = document.getElementById('bannerTeks');
+        if (banner && bannerTeks) {
+            bannerTeks.textContent = pesan || 'Terlalu banyak permintaan. Silakan coba lagi sebentar lagi';
+            banner.hidden = false;
+        }
+    }
+
     async function muat() {
         try {
             const resp = await fetch(API, { cache: 'no-store' });
             const json = await resp.json().catch(function () { return {}; });
-            renderSlot((resp.ok && json.success) ? (json.data || null) : null);
+            if (resp.status === 429) {
+                tampilkanBanner429(json.message);
+                if (!ulang429) {
+                    ulang429 = setTimeout(function () { ulang429 = null; muat(); }, 65000);
+                }
+                if (terakhirJson === null) renderSlot(null);
+                return;
+            }
+            if (!resp.ok || !json.success) {
+                if (terakhirJson === null) renderSlot(null);
+                return;
+            }
+            const data = json.data || null;
+            const s = JSON.stringify(data);
+            if (s !== terakhirJson) {
+                terakhirJson = s;
+                renderSlot(data);
+            }
         } catch (e) {
-            renderSlot(null);
+            if (terakhirJson === null) renderSlot(null);
         }
     }
 
@@ -322,4 +352,5 @@
     } else {
         muat();
     }
+    setInterval(muat, REFRESH_MS);
 })();

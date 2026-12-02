@@ -266,6 +266,6 @@ include __DIR__ . '/../../../includes/header.php';
 
 </div>
 
-<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=6"></script>
+<script src="/KELOMPOK-5/pages/publik/konten_web/konten_web.js?v=7"></script>
 
 <?php include __DIR__ . '/../../../includes/footer.php'; ?>

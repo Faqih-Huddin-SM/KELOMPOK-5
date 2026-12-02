@@ -265,14 +265,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // 6. Tagline & Tentang (opsional; validasi panjang saja jika diisi)
-        if (inputTagline.value.length > 100) {
+        if (inputTagline.value.trim().length > 100) {
             setFieldError('tagline', errTagline, 'Tagline maksimal 100 karakter');
             valid = false;
         } else {
             setFieldError('tagline', errTagline, '');
         }
 
-        if (inputTentang.value.length > 500) {
+        if (inputTentang.value.trim().length > 500) {
             setFieldError('tentang', errTentang, 'Tentang maksimal 500 karakter');
             valid = false;
         } else {
@@ -414,7 +414,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             tampilkanNotifikasi(json.message || 'Info usaha berhasil disimpan.', 'berhasil');
         } catch (err) {
-            tampilkanNotifikasi(err.message || 'Info usaha gagal disimpan. Silakan coba lagi', 'error');
+            const pesanGagal = (err && err.name !== 'TypeError' && err.message)
+                ? err.message
+                : 'Info usaha gagal disimpan. Silakan coba lagi';
+            tampilkanNotifikasi(pesanGagal, 'error');
         } finally {
             btnSimpan.disabled = false;
             btnSimpan.textContent = 'Simpan';
