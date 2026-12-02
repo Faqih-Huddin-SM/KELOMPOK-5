@@ -893,8 +893,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. MEMUAT DATA PENGELUARAN DARI API
     // ======================================================
 
+    function tampilkanLoadingTabel(tbody, colSpan, pesan) {
+        if (!tbody) return;
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="${colSpan}">
+                    <div class="kataji-loading-box" role="status" aria-live="polite">
+                        <div class="kataji-spinner" aria-hidden="true"></div>
+                        <p class="kataji-loading-text">${escapeHtml(pesan)}</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+
     async function muatPengeluaran() {
-        tampilkanStatus('Memuat data pengeluaran...');
+        tampilkanStatus('');
+        tampilkanLoadingTabel(daftarElement, 5, 'Memuat data pengeluaran...');
+        tampilkanLoadingTabel(
+            document.getElementById('daftarHppLayanan'),
+            4,
+            'Memuat data HPP layanan...'
+        );
 
         try {
             const params = new URLSearchParams({
@@ -963,19 +983,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const valid = validasiForm();
         if (!valid) return;
 
-        const kategori = kategoriInput.value.trim();
-        const nominal = Number(nominalInput.value);
         const tanggalTerpilih = tanggalInput.value || tanggalLokal();
-
-        const yakin = await konfirmasiTindakan({
-            judul: 'Simpan Pengeluaran?',
-            pesan: `Apakah Anda yakin ingin mencatat pengeluaran "${kategori}" sebesar ${formatRupiah(nominal)}?`,
-            teksBatal: 'Batal',
-            teksKonfirmasi: 'Ya, Simpan',
-            tipe: 'primary'
-        });
-
-        if (!yakin) return;
 
         tombolSimpan.disabled = true;
         tombolSimpan.textContent = 'Menyimpan...';
@@ -1015,12 +1023,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 hasil.message || 'Pengeluaran berhasil disimpan.',
                 'berhasil'
             );
-            await tampilkanAlert({
-                judul: 'Berhasil Disimpan',
-                pesan: hasil.message || 'Pengeluaran berhasil disimpan.',
-                teksTombol: 'Mengerti',
-                tipe: 'primary'
-            });
 
             await muatPengeluaran();
             localStorage.setItem('kataji:data-changed', String(Date.now()));
@@ -1029,12 +1031,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 error.message || 'Terjadi kesalahan saat menyimpan.',
                 'gagal'
             );
-            await tampilkanAlert({
-                judul: 'Gagal Menyimpan',
-                pesan: error.message || 'Terjadi kesalahan saat menyimpan.',
-                teksTombol: 'Tutup',
-                tipe: 'danger'
-            });
         } finally {
             tombolSimpan.disabled = false;
             tombolSimpan.textContent = 'Simpan';

@@ -37,7 +37,12 @@ require_role(['owner']);
 
                 <tbody id="layananTableBody">
                     <tr>
-                        <td colspan="5">Memuat data layanan...</td>
+                        <td colspan="5">
+                            <div class="kataji-loading-box" role="status" aria-live="polite">
+                                <div class="kataji-spinner" aria-hidden="true"></div>
+                                <p class="kataji-loading-text">Memuat data layanan...</p>
+                            </div>
+                        </td>
                     </tr>
                 </tbody>
             </table>

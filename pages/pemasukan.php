@@ -51,8 +51,11 @@ include __DIR__ . '/../includes/header.php';
                     </thead>
                     <tbody id="tabelPemasukanBody">
                         <tr>
-                            <td colspan="3" class="pemasukan-empty-cell">
-                                Memuat data pemasukkan...
+                            <td colspan="3" class="pemasukan-loading-cell">
+                                <div class="kataji-loading-box" role="status" aria-live="polite">
+                                    <div class="kataji-spinner" aria-hidden="true"></div>
+                                    <p class="kataji-loading-text">Memuat data pemasukan...</p>
+                                </div>
                             </td>
                         </tr>
                     </tbody>

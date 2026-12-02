@@ -153,9 +153,7 @@ include __DIR__ . '/../includes/header.php';
         <p id="statusPengeluaranHarian"
             class="pengeluaran-status"
             role="status"
-            aria-live="polite">
-            Memuat data pengeluaran...
-        </p>
+            aria-live="polite"></p>
 
         <div class="pengeluaran-table-wrapper">
             <table class="pengeluaran-table">
@@ -169,7 +167,16 @@ include __DIR__ . '/../includes/header.php';
                     </tr>
                 </thead>
 
-                <tbody id="daftarPengeluaranHarian"></tbody>
+                <tbody id="daftarPengeluaranHarian">
+                    <tr>
+                        <td colspan="5">
+                            <div class="kataji-loading-box" role="status" aria-live="polite">
+                                <div class="kataji-spinner" aria-hidden="true"></div>
+                                <p class="kataji-loading-text">Memuat data pengeluaran...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
         </div>
 
@@ -199,8 +206,11 @@ include __DIR__ . '/../includes/header.php';
 
                 <tbody id="daftarHppLayanan">
                     <tr>
-                        <td colspan="4" class="pengeluaran-hpp-empty">
-                            Memuat data HPP layanan...
+                        <td colspan="4">
+                            <div class="kataji-loading-box" role="status" aria-live="polite">
+                                <div class="kataji-spinner" aria-hidden="true"></div>
+                                <p class="kataji-loading-text">Memuat data HPP layanan...</p>
+                            </div>
                         </td>
                     </tr>
                 </tbody>

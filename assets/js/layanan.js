@@ -694,7 +694,12 @@ function buatInputRupiah(className, value, min) {
         const loadingRow = document.createElement('tr');
         const loadingCell = document.createElement('td');
         loadingCell.colSpan = 5;
-        loadingCell.textContent = 'Memuat data layanan...';
+        loadingCell.innerHTML = `
+            <div class="kataji-loading-box" role="status" aria-live="polite">
+                <div class="kataji-spinner" aria-hidden="true"></div>
+                <p class="kataji-loading-text">Memuat data layanan...</p>
+            </div>
+        `;
         loadingRow.appendChild(loadingCell);
         tableBody.appendChild(loadingRow);
 

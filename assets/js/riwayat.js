@@ -88,6 +88,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return { label: escapeHtml(metode || '-'), cssClass: 'badge-tunai' };
     }
 
+    function tampilkanLoading(pesan = 'Memuat riwayat transaksi...') {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="kataji-loading-box" role="status" aria-live="polite">
+                        <div class="kataji-spinner" aria-hidden="true"></div>
+                        <p class="kataji-loading-text">${escapeHtml(pesan)}</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        if (paginationInfo) paginationInfo.textContent = 'Menampilkan 0 riwayat';
+        if (paginationControls) paginationControls.innerHTML = '';
+    }
+
     function tampilkanPesan(pesan) {
         tableBody.innerHTML = `
             <tr>
@@ -149,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ======================================================
 
     async function muatData() {
-        tampilkanPesan('Memuat riwayat transaksi...');
+        tampilkanLoading('Memuat riwayat transaksi...');
 
         const kataKunci = (inputCari?.value || '').trim();
         const idBarber = (selectBarber?.value || '').trim();
