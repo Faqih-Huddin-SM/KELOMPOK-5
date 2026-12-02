@@ -162,7 +162,7 @@ h2{font-size:2.3rem}
 .lg .peta{margin:0;height:100%;min-height:17rem}
 .panggung>.catatan{position:relative;left:auto;right:auto;top:auto;margin:0 auto;flex:none;max-width:38rem;width:100%}
 .navdesk{display:flex}.navdesk[hidden]{display:none}
-.panggung{height:auto;perspective:none;display:flex;flex-wrap:nowrap;gap:1.6rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:min(100% - 5rem,67rem);margin:1.8rem auto 0;padding:0 0 1.4rem;scroll-padding-inline:0;cursor:default}
+.panggung{height:auto;perspective:none;display:flex;flex-wrap:nowrap;gap:1.6rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:min(100% - 3.8rem,68.2rem);margin:.9rem auto 0;padding:1rem .6rem 1.6rem;scroll-padding-inline:.6rem;cursor:default}
 .panggung::-webkit-scrollbar{display:none}
 .kb{position:relative;left:auto;top:auto;flex:none;width:calc((100% - 3.2rem)/3);height:auto;scroll-snap-align:start;transform:none!important;opacity:1!important;z-index:auto!important;pointer-events:auto!important}
 .foto{height:14rem}.kb .bawah{height:auto;min-height:7.2rem}
@@ -255,3 +255,36 @@ h2{font-size:2.3rem}
 
 /* tombol WA melayang (6.6) ikut tersembunyi saat menu HP terbuka */
 .menu-buka #kwpWaFloat{visibility:hidden}
+
+/* desktop: kartu barber "maju" saat kursor mengarah ke kartunya */
+@media(min-width:900px) and (hover:hover){
+.kb{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease,opacity .35s ease}
+.kb:hover{transform:translateY(-.7rem) scale(1.035)!important;border-color:#6C6FE0;box-shadow:0 1.6rem 2.6rem #0008,0 0 0 1px #6C6FE066;z-index:5!important}
+.panggung:hover .kb:not(:hover){opacity:.78!important}
+.foto img,.mono{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.kb:hover .foto img{transform:scale(1.03)}
+.kb:hover .mono{transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:reduce){.kb,.foto img,.mono{transition:none!important}}
+
+/* ===== hover kartu barber: kartu "maju" (desktop) ===== */
+@media(min-width:900px){
+.panggung{width:calc(min(100% - 5rem,67rem) + 1.6rem);margin:.8rem auto 0;padding:1.2rem .8rem 1.6rem;scroll-padding-inline:.8rem}
+.kb{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .38s,filter .38s}
+.kb .foto img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.kb:hover{transform:translateY(-.35rem) scale(1.018)!important;z-index:5!important;border-color:#B9BCFF;box-shadow:0 .9rem 1.6rem #0007}
+.kb:hover .foto img{transform:scale(1.07)}
+.panggung:hover .kb:not(:hover){filter:brightness(.8) saturate(.9)}
+}
+
+/* ===== kursor gunting + efek potongan (perangkat dengan mouse) ===== */
+html.kursor-gunting,html.kursor-gunting *{cursor:none!important}
+.kursor{position:fixed;left:0;top:0;z-index:10000;width:50px;height:14.5px;pointer-events:none;opacity:0;transform-origin:96% 50%;will-change:transform;filter:drop-shadow(1px 0 0 #F3F4FA) drop-shadow(-1px 0 0 #F3F4FA) drop-shadow(0 1px 0 #F3F4FA) drop-shadow(0 -1px 0 #F3F4FA);transition:opacity .15s}
+.kursor.on{opacity:1}
+.kursor svg{display:block;width:100%;height:100%;fill:#0a0a0a;stroke:#0a0a0a;overflow:visible}
+.kursor circle{fill:none;stroke-width:2.3}
+.kursor g{transform-box:view-box;transform-origin:21px 12px;transition:transform .09s ease-out}
+.kursor .b1{transform:rotate(-15deg)}.kursor .b2{transform:rotate(15deg)}
+.kursor.tutup .b1,.kursor.tutup .b2{transform:rotate(0)}
+.potongan{position:fixed;z-index:9999;pointer-events:none;overflow:visible}
+@media(prefers-reduced-motion:reduce){.kursor g{transition:none}}

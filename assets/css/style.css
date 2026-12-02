@@ -1798,9 +1798,26 @@ body:has(.login-page) main.container {
 }
 
 
-/* Creambath tetap berada di bawah */
-.service-card:last-child {
-    grid-column: 2;
+.kasir-loading-state {
+    grid-column: 1 / -1;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #8F92A1;
+    font: 500 12px 'Poppins', sans-serif;
+}
+
+.kasir-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    border: 2px solid #E2E8F0;
+    border-top-color: #17186B;
+    border-radius: 50%;
+    animation: dashSpinAnimation 0.8s linear infinite;
 }
 
 
@@ -2274,10 +2291,6 @@ body:has(.login-page) main.container {
         .dashboard-page .trend-summary-status {
             grid-column: 1 / -1;
         }
-    }
-
-    .service-card:last-child {
-        grid-column: auto;
     }
 }
 

@@ -250,4 +250,56 @@ const minTampil = new Promise((r) => setTimeout(r, 1600));           // animasi 
 Promise.all([muat(), siapLoad, minTampil]).then(tutupLoader);
 setTimeout(tutupLoader, 9000);                                        // pengaman bila ada yang macet
 setInterval(muat, REFRESH_MS);
+
+/* ============ KURSOR GUNTING + EFEK POTONGAN ============
+   Hanya aktif di perangkat dengan mouse (bukan layar sentuh).
+   Tidak suka? Ubah KURSOR_GUNTING menjadi false. */
+const KURSOR_GUNTING = true;
+(() => {
+  if (!KURSOR_GUNTING || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const k = document.createElement('div'); k.className = 'kursor'; k.setAttribute('aria-hidden', 'true');
+  k.innerHTML = '<svg viewBox="0 0 50 24"><g class="b1"><circle cx="8" cy="6" r="4.6"/><path d="M12 8L48 12 21 14.5Z"/></g><g class="b2"><circle cx="8" cy="18" r="4.6"/><path d="M12 16L48 12 21 9.5Z"/></g></svg>';
+  document.body.append(k);
+  const UJUNG_X = 30 * .96, UJUNG_Y = 7.2;           // ujung bilah = titik klik
+  let mx = -99, my = -99, skala = 1, jalan = false;
+  const gambar = () => { jalan = false; k.style.transform = `translate(${mx - UJUNG_X}px,${my - UJUNG_Y}px) rotate(225deg) scale(${skala})`; };
+  const minta = () => { if (!jalan) { jalan = true; requestAnimationFrame(gambar); } };
+  const SOROT = 'a,button,.kb,[role="button"],summary';
+  addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    const t = e.target, di = t.closest ? t.closest(SOROT) : null;
+    skala = di ? 1.15 : 1;
+    if (!document.documentElement.classList.contains('kursor-gunting')) document.documentElement.classList.add('kursor-gunting');
+    k.classList.toggle('on', t.tagName !== 'IFRAME');         // di dalam peta (iframe) pakai kursor biasa
+    minta();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => k.classList.remove('on'));
+  document.documentElement.addEventListener('mouseenter', () => k.classList.add('on'));
+  addEventListener('mousedown', (e) => { if (e.button !== 0) return; k.classList.add('tutup'); potong(e.clientX, e.clientY); });
+  addEventListener('mouseup', () => k.classList.remove('tutup'));
+
+  function potong(x, y) {                                 // efek potong rambut: helai rambut berjatuhan
+    if (reduce) return;
+    const warna = ['#000000', '#1E1E1E', '#242424', '#313131', '#3e3e3e', '#4b4b4b'];
+    for (let i = 0; i < 6; i++) {
+      const r = () => Math.random();
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('class', 'potongan'); s.setAttribute('width', '14'); s.setAttribute('height', '34'); s.setAttribute('viewBox', '0 0 14 34');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M7 1C${2 + r() * 10} 9 ${2 + r() * 10} 22 ${5 + r() * 4} 33`);
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', warna[i % warna.length]); p.setAttribute('stroke-width', (1.3 + r() * 1).toFixed(1)); p.setAttribute('stroke-linecap', 'round');
+      s.append(p);
+      s.style.left = (x - 7 + (r() - .5) * 26) + 'px'; s.style.top = (y - 6 + r() * 8) + 'px';
+      document.body.append(s);
+      const dx = (r() - .5) * 46, jatuh = 80 + r() * 90, putar = (r() - .5) * 220, goyang = (r() - .5) * 24, awal = (r() - .5) * 30;
+      s.animate([
+        { transform: `translate(0,0) rotate(${awal}deg)`, opacity: 1 },
+        { transform: `translate(${dx * .4 + goyang}px,${jatuh * .3}px) rotate(${awal + putar * .4}deg)`, opacity: 1, offset: .3 },
+        { transform: `translate(${dx * .8 - goyang}px,${jatuh * .65}px) rotate(${awal + putar * .8}deg)`, opacity: .9, offset: .65 },
+        { transform: `translate(${dx}px,${jatuh}px) rotate(${awal + putar}deg)`, opacity: 0 }],
+        { duration: 1100 + r() * 800, delay: r() * 90, easing: 'cubic-bezier(.35,.1,.55,1)', fill: 'both' }).onfinish = () => s.remove();
+    }
+  }
+})();
+
 })();
