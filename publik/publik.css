@@ -18,7 +18,7 @@ h2{font-size:1.75rem;font-weight:700;line-height:1.2}
 
 /* header */
 .hdr{position:sticky;top:0;z-index:50;height:4rem;display:flex;align-items:center;gap:.75rem;padding:0 1.1rem;background:var(--n0);border-bottom:1.5px solid var(--bd)}
-.logo{width:2.5rem;height:2.5rem;object-fit:contain}
+.logo{width:3.5rem;height:3.5rem;object-fit:contain}
 .brand{font-size:1.15rem;font-weight:700}
 .hdr .slot{margin-left:auto}
 .burger{margin-left:auto;background:none;border:0;width:2.5rem;height:2.5rem;display:grid;place-content:center;gap:.3rem;cursor:pointer}
