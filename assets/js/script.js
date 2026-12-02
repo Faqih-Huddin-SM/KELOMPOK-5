@@ -1004,6 +1004,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const container = document.querySelector('.kasir-services');
         if (!container) return;
 
+        container.innerHTML = `
+            <div class="kasir-loading-state" role="status" aria-live="polite">
+                <span class="kasir-spinner" aria-hidden="true"></span>
+                <span>Memuat layanan...</span>
+            </div>
+        `;
+
         try {
             const response = await fetch(
                 '/KELOMPOK-5/api/layanan/index.php',
@@ -1026,17 +1033,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const gambarLayanan = {};
 
-            container.querySelectorAll('.service-card').forEach(kartu => {
-                const nama = kartu.dataset.service;
-                const gambar = kartu.querySelector('.service-icon img');
-
-                if (nama && gambar && gambar.getAttribute('src')) {
-                    gambarLayanan[nama] = gambar.src;
-                }
-            });
-
-            // Hapus kartu layanan saja, jangan hapus elemen pesan error.
-            container.querySelectorAll('.service-card').forEach(kartu => kartu.remove());
+            // Hapus elemen loading & kartu layanan lama
+            container.replaceChildren();
 
             if (daftarLayananAktif.length === 0) {
                 container.textContent = 'Belum ada layanan aktif.';
