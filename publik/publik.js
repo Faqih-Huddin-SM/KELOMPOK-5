@@ -254,7 +254,7 @@ setInterval(muat, REFRESH_MS);
 /* ============ KURSOR GUNTING + EFEK POTONGAN ============
    Hanya aktif di perangkat dengan mouse (bukan layar sentuh).
    Tidak suka? Ubah KURSOR_GUNTING menjadi false. */
-const KURSOR_GUNTING = true;
+const KURSOR_GUNTING = false;
 (() => {
   if (!KURSOR_GUNTING || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const k = document.createElement('div'); k.className = 'kursor'; k.setAttribute('aria-hidden', 'true');

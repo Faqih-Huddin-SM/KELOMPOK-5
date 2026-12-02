@@ -156,7 +156,12 @@ include __DIR__ . '/../includes/header.php';
 
                 <tbody id="riwayatTableBody">
                     <tr>
-                        <td colspan="7" class="text-center py-4 text-muted">Memuat riwayat transaksi...</td>
+                        <td colspan="7">
+                            <div class="kataji-loading-box" role="status" aria-live="polite">
+                                <div class="kataji-spinner" aria-hidden="true"></div>
+                                <p class="kataji-loading-text">Memuat riwayat transaksi...</p>
+                            </div>
+                        </td>
                     </tr>
                 </tbody>
             </table>

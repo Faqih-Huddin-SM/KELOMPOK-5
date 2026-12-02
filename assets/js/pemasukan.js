@@ -33,7 +33,10 @@ document.addEventListener('DOMContentLoaded', function () {
         tabelBody.innerHTML = `
             <tr>
                 <td colspan="3" class="pemasukan-loading-cell">
-                    Memuat data pemasukan...
+                    <div class="kataji-loading-box" role="status" aria-live="polite">
+                        <div class="kataji-spinner" aria-hidden="true"></div>
+                        <p class="kataji-loading-text">Memuat data pemasukan...</p>
+                    </div>
                 </td>
             </tr>
         `;

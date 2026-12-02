@@ -451,8 +451,8 @@ body:has(.login-page) main.container {
     }
 
     .app-sidebar--owner .sidebar-brand-link img {
-        width: 88px;
-        height: 88px;
+        width: 100px;
+        height: 91px;
     }
 
     .app-sidebar--owner .sidebar-menu {
@@ -497,16 +497,16 @@ body:has(.login-page) main.container {
 .sidebar-brand-text {
     display: block;
     margin-top: 6px;
-    font-size: 20px;
+    font-size: 25px;
     /* ðŸ’¡ Sesuaikan ukuran agar pas dengan logo di sampingnya */
-    font-weight: 900;
+    font-weight: 400;
     /* Buat ketebalan maksimal agar efek garis terlihat tegas */
     letter-spacing: 0.5px;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-family: 'New Amsterdam', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 
     /* â”€â”€â”€ EFEK TEXT STROKE (GARIS TEPI) SEPERTI FIGMA â”€â”€â”€ */
-    color: transparent;
-    -webkit-text-stroke: 1px #FFFFFF;
+    color: #17186B;
+    -webkit-text-stroke: 1px #FDFDFD;
 
 }
 
@@ -1382,9 +1382,9 @@ body:has(.login-page) main.container {
     backdrop-filter: blur(4px);
     z-index: 9999;
     display: none;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 20px;
+    padding: 48px 20px 20px;
     box-sizing: border-box;
 }
 
@@ -1491,9 +1491,9 @@ body:has(.login-page) main.container {
     -webkit-backdrop-filter: blur(3px);
     z-index: 10000;
     display: none;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 16px;
+    padding: 48px 16px 16px;
     box-sizing: border-box;
 }
 
@@ -1924,7 +1924,7 @@ body:has(.login-page) main.container {
 
     border-bottom: 1px solid #D9D9D9;
 
-    font-size: 9px;
+    font-size: 11px;
     color: var(--text-main);
 }
 
@@ -1939,7 +1939,7 @@ body:has(.login-page) main.container {
     background: transparent;
     color: var(--error);
 
-    font-size: 11px;
+    font-size: 17px;
     cursor: pointer;
 }
 
@@ -5453,13 +5453,23 @@ body .pengeluaran-toast[hidden] {
     outline: none;
 }
 
-/* Daftar saran pelanggan */
+/* Daftar saran pelanggan (overlay agar form tidak melar saat mengetik) */
+.kasir-order-card .kasir-field {
+    position: relative;
+}
+
 .pelanggan-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
     margin-top: 4px;
+    max-height: 180px;
+    overflow-y: auto;
     border: 1px solid #ddd;
     border-radius: 8px;
     background: #fff;
-    overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -5485,7 +5495,7 @@ body .pengeluaran-toast[hidden] {
 .pelanggan-suggestion-empty {
     padding: 4px 9px;
     color: #777;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .kasir-services #errorLayananKasir {
@@ -8532,7 +8542,7 @@ body .pengeluaran-toast[hidden] {
     background: #F8F9FD;
 }
 
-.laporan-export-details > div {
+.laporan-export-details>div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -8580,8 +8590,13 @@ body .pengeluaran-toast[hidden] {
 
 /* Animasi alert halaman laporan (sebelumnya @keyframes fadeIn belum terdefinisi) */
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* Tombol-tombol Modal */
@@ -9183,19 +9198,19 @@ body .pengeluaran-toast[hidden] {
     height: 16px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     transition: transform 0.2s ease;
 }
 
-.barber-toggle input:checked + .barber-toggle-track {
+.barber-toggle input:checked+.barber-toggle-track {
     background: var(--primary-navy);
 }
 
-.barber-toggle input:checked + .barber-toggle-track::after {
+.barber-toggle input:checked+.barber-toggle-track::after {
     transform: translateX(18px);
 }
 
-.barber-toggle input:focus-visible + .barber-toggle-track {
+.barber-toggle input:focus-visible+.barber-toggle-track {
     outline: 3px solid rgba(23, 24, 107, 0.3);
     outline-offset: 2px;
 }
@@ -9238,8 +9253,13 @@ body .pengeluaran-toast[hidden] {
 }
 
 @keyframes barberSkeletonShimmer {
-    0%   { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 /* Empty State */
@@ -9627,7 +9647,7 @@ body.barber-modal-open {
    harus ikut flex agar body bisa di-scroll dan tombol Batal/Simpan
    di footer tidak terpotong pada layar pendek.
 ====================================================== */
-.barber-modal > form {
+.barber-modal>form {
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -10810,4 +10830,35 @@ body.barber-modal-open {
     #modalTambahBarber .barber-modal-banner-error {
         margin: 16px 24px 0;
     }
+}
+
+/* ==============================================================================
+   LOADING STATE SERAGAM (SEPERTI HALAMAN KONTEN WEB)
+   ============================================================================== */
+
+.kataji-loading-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 36px 20px;
+    text-align: center;
+}
+
+.kataji-spinner {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #E9EAF8;
+    border-top-color: #17186B;
+    border-radius: 50%;
+    animation: dashSpinAnimation 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+.kataji-loading-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #6B6B6B;
 }
