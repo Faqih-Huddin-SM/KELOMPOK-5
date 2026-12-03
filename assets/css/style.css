@@ -1538,7 +1538,7 @@ body:has(.login-page) main.container {
     background: #FFFFFF;
     color: #222222;
     border: 1.5px solid #222222;
-    border-radius: 9999px;
+    border-radius: 12px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -1561,7 +1561,7 @@ body:has(.login-page) main.container {
     background: #D9383A;
     color: #FFFFFF;
     border: 1.5px solid #D9383A;
-    border-radius: 9999px;
+    border-radius: 12px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -1585,7 +1585,7 @@ body:has(.login-page) main.container {
     background: var(--primary-navy, #17186B);
     color: #FFFFFF;
     border: 1.5px solid var(--primary-navy, #17186B);
-    border-radius: 9999px;
+    border-radius: 12px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -5326,7 +5326,7 @@ body .pengeluaran-toast[hidden] {
 
 .pengeluaran-modal-actions button {
     min-height: 34px;
-    border-radius: 999px;
+    border-radius: 10px;
     font-weight: 700;
     font-size: 11px;
     cursor: pointer;
