@@ -983,7 +983,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const valid = validasiForm();
         if (!valid) return;
 
+        const kategori = kategoriInput.value.trim();
+        const nominal = Number(nominalInput.value);
         const tanggalTerpilih = tanggalInput.value || tanggalLokal();
+
+        const yakin = await konfirmasiTindakan({
+            judul: 'Simpan Pengeluaran?',
+            pesan: `Apakah Anda yakin ingin mencatat pengeluaran "${kategori}" sebesar ${formatRupiah(nominal)}?`,
+            teksBatal: 'Batal',
+            teksKonfirmasi: 'Ya, Simpan',
+            tipe: 'primary'
+        });
+
+        if (!yakin) return;
 
         tombolSimpan.disabled = true;
         tombolSimpan.textContent = 'Menyimpan...';
@@ -1023,6 +1035,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 hasil.message || 'Pengeluaran berhasil disimpan.',
                 'berhasil'
             );
+            await tampilkanAlert({
+                judul: 'Berhasil Disimpan',
+                pesan: hasil.message || 'Pengeluaran berhasil disimpan.',
+                teksTombol: 'Mengerti',
+                tipe: 'primary'
+            });
 
             await muatPengeluaran();
             localStorage.setItem('kataji:data-changed', String(Date.now()));
@@ -1031,6 +1049,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 error.message || 'Terjadi kesalahan saat menyimpan.',
                 'gagal'
             );
+            await tampilkanAlert({
+                judul: 'Gagal Menyimpan',
+                pesan: error.message || 'Terjadi kesalahan saat menyimpan.',
+                teksTombol: 'Tutup',
+                tipe: 'danger'
+            });
         } finally {
             tombolSimpan.disabled = false;
             tombolSimpan.textContent = 'Simpan';

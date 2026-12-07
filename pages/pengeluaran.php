@@ -221,6 +221,6 @@ include __DIR__ . '/../includes/header.php';
 
 </div>
 
-<script src="/KELOMPOK-5/assets/js/pengeluaran.js?v=9"></script>
+<script src="/KELOMPOK-5/assets/js/pengeluaran.js?v=10"></script>
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
