@@ -1920,3 +1920,96 @@ Tanpa login. Memakai `batasiLaju('info-usaha-publik')` dari kartu 6.4.3 (60 perm
 ```
 
 Tautan media sosial dibuat sistem: `instagram.com/<username>`, `tiktok.com/@<username>`, `facebook.com/<username>`. Isian yang kosong bernilai `null`; frontend menyembunyikan ikonnya.
+
+
+## 14. API Log Aktivitas dan Kunjungan Menu
+
+Semua endpoint di bagian ini **khusus owner** (barber mendapat 403, tanpa login 401), hanya menerima `GET`, dan hanya membaca data. Pencatatan log berjalan otomatis di sisi server; tidak ada endpoint untuk menulis, mengubah, atau menghapus log.
+
+Migrasi: jalankan `database/migrations/migrasi-log-aktivitas.sql` (aman diulang). Log yang lebih tua dari 90 hari dihapus otomatis.
+
+### Yang dicatat
+
+| Kategori | Jenis | Kapan |
+|---|---|---|
+| keamanan | `login_gagal` | Username atau password salah (API dan form login) |
+| keamanan | `login_nonaktif` | Kredensial benar tetapi akun nonaktif |
+| keamanan | `akses_ditolak` | Barber mengakses halaman atau endpoint khusus owner (403) |
+| keamanan | `sesi_nonaktif` | Sesi milik akun yang sudah dinonaktifkan atau dihapus |
+| keamanan | `rate_limit` | Batas 60 permintaan per menit terlewati (dicatat sekali per menit per IP) |
+| aktivitas | `login_berhasil`, `logout` | Masuk dan keluar |
+| aktivitas | `akun_tambah`, `akun_ubah`, `akun_status`, `reset_password` | Kelola akun barber |
+| aktivitas | `foto_unggah`, `foto_hapus` | Foto barber |
+| aktivitas | `info_usaha_ubah`, `transaksi_hapus` | Perubahan penting lainnya |
+| kunjungan | `halaman` | Satu kunjungan ke satu menu (muat ulang dalam 10 detik tidak dihitung dua kali) |
+
+Password, hash password, dan isi session tidak pernah dicatat. Alamat IP diambil dari `REMOTE_ADDR`.
+
+Daftar menu resmi untuk statistik kunjungan ada di `config/menu.php`. Tambahkan satu baris di sana setiap ada menu baru.
+
+### 14.1 GET /api/log/daftar.php
+
+Query (semua opsional): `kategori` (`keamanan`, `aktivitas`, `kunjungan`), `jenis`, `ip`, `id_user`, `dari` dan `sampai` (`YYYY-MM-DD`, inklusif), `halaman` (default 1), `per_halaman` (1-100, default 25). Urutan terbaru dulu.
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id_log": 23,
+      "waktu": "2026-12-03 13:58:08",
+      "kategori": "keamanan",
+      "jenis": "login_nonaktif",
+      "id_user": 84,
+      "username": "ujilog",
+      "nama": "Uji Log",
+      "role": "barber",
+      "ip": "127.0.0.1",
+      "halaman": null,
+      "keterangan": "Login akun nonaktif"
+    }
+  ],
+  "meta": { "total": 11, "halaman": 1, "per_halaman": 25, "total_halaman": 1 }
+}
+```
+
+Error: `422` bila filter tidak valid, `405` bila bukan GET.
+
+### 14.2 GET /api/log/kunjungan.php
+
+Query opsional: `dari`, `sampai` (`YYYY-MM-DD`; default 30 hari terakhir). Diurutkan dari menu yang paling jarang dikunjungi. Menu tanpa kunjungan tetap muncul dengan `total` 0.
+
+```json
+{
+  "success": true,
+  "data": {
+    "periode": { "dari": "2026-11-04", "sampai": "2026-12-03" },
+    "menu": [
+      { "halaman": "laporan", "label": "Laporan", "total": 0, "owner": 0, "barber": 0, "kunjungan_terakhir": null },
+      { "halaman": "riwayat", "label": "Riwayat", "total": 2, "owner": 1, "barber": 1, "kunjungan_terakhir": "2026-12-03 13:58:02" }
+    ],
+    "tidak_pernah_dikunjungi": ["laporan"]
+  }
+}
+```
+
+Error: `422` bila tanggal tidak valid atau `dari` setelah `sampai`.
+
+### 14.3 GET /api/log/ringkasan.php
+
+Query opsional: `jam` (1-720, default 24). Menampilkan jumlah kejadian keamanan per jenis dan hingga 10 IP dengan login gagal terbanyak. IP ditandai `mencurigakan: true` bila gagal login 5 kali atau lebih dalam rentang itu.
+
+```json
+{
+  "success": true,
+  "data": {
+    "rentang_jam": 24,
+    "kejadian_keamanan": [ { "jenis": "login_gagal", "jumlah": 7 } ],
+    "ip_login_gagal": [
+      { "ip": "127.0.0.1", "jumlah": 7, "jumlah_username_berbeda": 2, "terakhir": "2026-12-03 13:58:08", "mencurigakan": true }
+    ]
+  }
+}
+```
+
+Error: `422` bila `jam` tidak valid.

@@ -82,6 +82,8 @@ try {
     $stmt = $pdo->prepare('UPDATE users SET password_hash = ? WHERE id_user = ?');
     $stmt->execute([password_hash($passwordBaru, PASSWORD_DEFAULT), $id]);
 
+    catatLog('aktivitas', 'reset_password', 'Reset password akun id ' . $id);
+
     kirimJsonResetPassword(200, [
         'success' => true,
         'message' => 'Password barber berhasil direset.',

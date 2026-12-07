@@ -182,11 +182,16 @@ try {
             throw $e;
         }
 
+        // Ambil id baru SEBELUM mencatat log (log memakai INSERT juga, jadi lastInsertId berubah).
+        $idBaru = (int) $pdo->lastInsertId();
+
+        catatLog('aktivitas', 'akun_tambah', 'Menambah akun barber ' . $username . ' (id ' . $idBaru . ')');
+
         kirimJsonAkun(201, [
             'success' => true,
             'message' => 'Akun barber berhasil ditambahkan.',
             'data' => [
-                'id_user' => (int) $pdo->lastInsertId(),
+                'id_user' => $idBaru,
                 'username' => $username,
                 'nama' => $nama,
                 'spesialisasi' => $spesialisasi,
@@ -223,6 +228,8 @@ try {
 
         $stmt = $pdo->prepare('UPDATE users SET nama = ?, spesialisasi = ? WHERE id_user = ?');
         $stmt->execute([$nama, $spesialisasi, $id]);
+
+        catatLog('aktivitas', 'akun_ubah', 'Mengubah profil barber id ' . $id);
 
         $stmtBaru = $pdo->prepare(
             'SELECT id_user, username, nama, spesialisasi, foto, role, aktif FROM users WHERE id_user = ?'
@@ -274,6 +281,8 @@ try {
 
     $stmt = $pdo->prepare('UPDATE users SET aktif = ? WHERE id_user = ?');
     $stmt->execute([$aktif, $id]);
+
+    catatLog('aktivitas', 'akun_status', ($aktif === 1 ? 'Mengaktifkan' : 'Menonaktifkan') . ' akun id ' . $id);
 
     kirimJsonAkun(200, [
         'success' => true,

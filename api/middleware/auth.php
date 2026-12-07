@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../includes/log_aktivitas.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -92,6 +93,7 @@ function apiWajibLogin(): void
     }
 
     if (!$akun || (int) $akun['aktif'] !== 1) {
+        catatLog('keamanan', 'sesi_nonaktif', 'Sesi akun nonaktif/terhapus ditolak', null, ['id_user' => (int) $idUser]);
         hancurkanSesiLogin();
 
         http_response_code(401);
@@ -117,6 +119,7 @@ function apiWajibOwner(): void
     $role = strtolower(trim($_SESSION['role'] ?? ''));
 
     if ($role !== 'owner') {
+        catatLog('keamanan', 'akses_ditolak', 'Endpoint owner ditolak: ' . ($_SERVER['REQUEST_METHOD'] ?? '') . ' ' . ($_SERVER['SCRIPT_NAME'] ?? ''));
         http_response_code(403);
         echo json_encode([
             'success' => false,
