@@ -122,6 +122,8 @@ try {
 
         hapusFileFoto($barber['foto']);
 
+        catatLog('aktivitas', 'foto_hapus', 'Menghapus foto barber id ' . $id);
+
         kirimJsonFoto(200, [
             'success' => true,
             'message' => 'Foto barber berhasil dihapus.',
@@ -201,6 +203,8 @@ try {
 
     // Database berhasil: foto lama baru boleh dihapus dari penyimpanan.
     hapusFileFoto($barber['foto']);
+
+    catatLog('aktivitas', 'foto_unggah', 'Mengunggah/mengganti foto barber id ' . $id);
 
     kirimJsonFoto(200, [
         'success' => true,

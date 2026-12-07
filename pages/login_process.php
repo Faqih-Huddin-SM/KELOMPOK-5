@@ -2,6 +2,7 @@
 <?php
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/log_aktivitas.php';
 
 if (
     empty($_SESSION['login_csrf_token'])
@@ -47,6 +48,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 // Username atau password salah
 if (!$user || !password_verify($password, $user['password_hash'])) {
+    catatLog('keamanan', 'login_gagal', 'Username atau password salah (form)', null, ['username' => $username, 'id_user' => null, 'role' => null]);
     header('Location: /KELOMPOK-5/pages/login.php?error=1');
     exit;
 }
@@ -59,6 +61,8 @@ $_SESSION['nama'] = $user['nama'];
 $_SESSION['role'] = $user['role'];
 $_SESSION['login_time'] = time();
 $_SESSION['last_activity'] = time();
+
+catatLog('aktivitas', 'login_berhasil', 'Login via halaman', null, ['username' => $user['username'], 'id_user' => (int) $user['id_user'], 'role' => $user['role']]);
 
 // Notifikasi setelah login
 $_SESSION['login_notification'] = $user['role'] === 'owner'

@@ -5,10 +5,11 @@
  */
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/log_aktivitas.php';
 
 define('SESSION_LIFETIME', 1800);                   // 30 menit
 
-function require_login(): void {
+function require_login(bool $catatKunjungan = true): void {
     if (empty($_SESSION['id_user'])) {
         header('Location: /KELOMPOK-5/pages/login.php');
         exit;
@@ -23,13 +24,20 @@ function require_login(): void {
     }
 
     $_SESSION['last_activity'] = time();
+
+    if ($catatKunjungan) {
+        catatKunjunganHalaman();
+    }
 }
 
 function require_role(array $allowedRoles): void {
-    require_login();
+    require_login(false);
     if (!in_array($_SESSION['role'] ?? '', $allowedRoles, true)) {
+        catatLog('keamanan', 'akses_ditolak', 'Halaman ditolak: ' . basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')));
         http_response_code(403);
         include __DIR__ . '/../pages/akses_ditolak.php';
         exit;
     }
+
+    catatKunjunganHalaman();
 }

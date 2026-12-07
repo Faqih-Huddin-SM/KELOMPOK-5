@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../includes/log_aktivitas.php';
+
 // [Card 6.4.3] Batas laju untuk endpoint publik (tanpa login).
 //
 // Cara pakai di endpoint publik (taruh setelah require config, sebelum query):
@@ -66,6 +68,10 @@ function batasiLaju(string $nama, int $maks = 60, int $jendelaDetik = 60): void
     header('X-RateLimit-Remaining: ' . max(0, $maks - $jumlah));
 
     if ($jumlah > $maks) {
+        // Dicatat hanya sekali per jendela (saat tepat melewati batas) agar log tidak membludak.
+        if ($jumlah === $maks + 1) {
+            catatLog('keamanan', 'rate_limit', 'Batas laju terlewati: ' . $nama);
+        }
         header('Retry-After: ' . $sisaDetik);
         header('Content-Type: application/json; charset=utf-8');
         http_response_code(429);

@@ -66,6 +66,8 @@ try {
         ]);
     }
 
+    catatLog('aktivitas', 'transaksi_hapus', 'Menghapus transaksi id ' . $id);
+
     kirimJsonHapus(200, [
         'success' => true,
         'message' => 'Riwayat transaksi berhasil dihapus.'

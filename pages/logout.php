@@ -1,5 +1,10 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/log_aktivitas.php';
+
+if (!empty($_SESSION['id_user'])) {
+    catatLog('aktivitas', 'logout', 'Logout');
+}
 
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {

@@ -68,6 +68,7 @@ if (
 
 try {
     require_once __DIR__ . '/../../config/config.php';
+    require_once __DIR__ . '/../../includes/log_aktivitas.php';
 
     $stmt = $pdo->prepare(
         'SELECT id_user, username, password_hash, nama, role, aktif
@@ -80,6 +81,7 @@ try {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$user || !password_verify($password, $user['password_hash'])) {
+        catatLog('keamanan', 'login_gagal', 'Username atau password salah', null, ['username' => trim($username), 'id_user' => null, 'role' => null]);
         kirimJson(401, [
             'success' => false,
             'message' => 'Username atau password salah.',
@@ -89,6 +91,7 @@ try {
 
     // Kredensial benar tetapi akun dinonaktifkan owner.
     if ((int) $user['aktif'] !== 1) {
+        catatLog('keamanan', 'login_nonaktif', 'Login akun nonaktif', null, ['username' => $user['username'], 'id_user' => (int) $user['id_user'], 'role' => $user['role']]);
         kirimJson(401, [
             'success' => false,
             'message' => 'Akun tidak aktif',
@@ -104,6 +107,8 @@ try {
     $_SESSION['role'] = $user['role'];
     $_SESSION['login_time'] = time();
     $_SESSION['last_activity'] = time();
+
+    catatLog('aktivitas', 'login_berhasil', 'Login via API', null, ['username' => $user['username'], 'id_user' => (int) $user['id_user'], 'role' => $user['role']]);
 
     kirimJson(200, [
         'success' => true,

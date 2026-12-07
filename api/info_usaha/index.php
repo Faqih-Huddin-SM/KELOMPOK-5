@@ -230,6 +230,8 @@ try {
         'SELECT ' . KOLOM_INFO_USAHA . ' FROM info_usaha WHERE id_info = 1'
     )->fetch(PDO::FETCH_ASSOC);
 
+    catatLog('aktivitas', 'info_usaha_ubah', 'Mengubah info usaha');
+
     kirimInfoUsaha(200, [
         'success' => true,
         'message' => 'Info usaha berhasil disimpan.',
