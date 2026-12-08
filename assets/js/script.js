@@ -436,16 +436,25 @@ document.addEventListener('DOMContentLoaded', function () {
             const password = passwordInput.value;
 
             if (!username && !password) {
+                if (typeof window.katajiTrack === 'function') {
+                    window.katajiTrack('login_failed', { feature_name: 'auth', action_type: 'validation_error' });
+                }
                 showLoginError('Username dan password wajib diisi.', true, true);
                 return;
             }
 
             if (!username) {
+                if (typeof window.katajiTrack === 'function') {
+                    window.katajiTrack('login_failed', { feature_name: 'auth', action_type: 'validation_error' });
+                }
                 showLoginError('Username wajib diisi.', true, false);
                 return;
             }
 
             if (!password) {
+                if (typeof window.katajiTrack === 'function') {
+                    window.katajiTrack('login_failed', { feature_name: 'auth', action_type: 'validation_error' });
+                }
                 showLoginError('Password wajib diisi.', false, true);
                 return;
             }
@@ -504,17 +513,60 @@ document.addEventListener('DOMContentLoaded', function () {
                 const role = result.data?.role;
                 const namaUser = result.data?.nama || '';
 
+                let tujuanRedirect = '';
+
                 if (role === 'owner') {
-                    simpanNotifikasiLogin('Login berhasil. Selamat datang ' + (namaUser || 'Owner'));
-                    window.location.href = '/KELOMPOK-5/pages/dashboard.php';
+                    simpanNotifikasiLogin(
+                        'Login berhasil. Selamat datang ' + (namaUser || 'Owner')
+                    );
+
+                    tujuanRedirect = '/KELOMPOK-5/pages/dashboard.php';
+
                 } else if (role === 'barber') {
-                    simpanNotifikasiLogin('Login berhasil. Selamat bekerja ' + (namaUser || 'Barber') + '!');
-                    window.location.href = '/KELOMPOK-5/pages/transaksi.php';
+                    simpanNotifikasiLogin(
+                        'Login berhasil. Selamat bekerja ' + (namaUser || 'Barber') + '!'
+                    );
+
+                    tujuanRedirect = '/KELOMPOK-5/pages/transaksi.php';
+
                 } else {
                     throw new Error('Role akun tidak dikenali.');
                 }
+
+                // Kirim event login berhasil ke Google Analytics.
+                if (typeof window.gtag === 'function') {
+                    let sudahRedirect = false;
+
+                    const lanjutkan = function () {
+                        if (sudahRedirect) return;
+
+                        sudahRedirect = true;
+                        window.location.assign(tujuanRedirect);
+                    };
+
+                    window.gtag('event', 'login_success', {
+                        user_role: role,
+                        event_callback: lanjutkan,
+                        event_timeout: 1000
+                    });
+
+                    // Fallback jika event tidak berhasil dikirim.
+                    window.setTimeout(lanjutkan, 1200);
+
+                } else {
+                    window.location.assign(tujuanRedirect);
+                }
+
+
             } catch (error) {
                 console.error('Login API gagal:', error);
+
+                if (typeof window.katajiTrack === 'function') {
+                    window.katajiTrack('login_failed', {
+                        feature_name: 'auth',
+                        action_type: error.name === 'AbortError' || error.name === 'TypeError' ? 'network_error' : 'api_error'
+                    });
+                }
 
                 showLoginError(
                     error.name === 'AbortError'
