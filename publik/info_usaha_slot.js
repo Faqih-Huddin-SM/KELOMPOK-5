@@ -206,7 +206,7 @@
         // ── Kontak Pills ──
         const pills = [];
         if (punya.wa) {
-            pills.push(`<a class="pil" href="${esc(data.whatsapp_link)}" target="_blank" rel="noopener noreferrer">
+            pills.push(`<a class="pil" href="${esc(data.whatsapp_link)}" target="_blank" rel="noopener noreferrer" data-ga-event="public_cta_click" data-ga-section="lokasi" data-ga-action="whatsapp_click">
                 <span class="kwp-pil-badge" aria-hidden="true">
                   <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M0.855469 15.664L2.18547 11.674C1.31286 10.1565 1.02131 8.37358 1.36508 6.65712C1.70886 4.94067 2.66453 3.40757 4.05426 2.34313C5.44399 1.27868 7.17312 0.755399 8.91986 0.870656C10.6666 0.985913 12.312 1.73186 13.5498 2.96968C14.7876 4.2075 15.5336 5.85288 15.6488 7.59962C15.7641 9.34636 15.2408 11.0755 14.1764 12.4652C13.1119 13.855 11.5788 14.8106 9.86236 15.1544C8.14591 15.4982 6.36301 15.2066 4.84547 14.334L0.855469 15.664Z" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.03527 6.73399C5.03527 9.96399 8.45527 12.814 10.7353 12.054V10.344L9.02527 9.77399L8.26527 10.534C7.12527 10.059 6.36527 9.20399 5.98527 8.06399L6.74527 7.30399L6.17527 5.59399L4.65527 5.97399" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
@@ -214,7 +214,7 @@
               </a>`);
         }
         if (punya.ig) {
-            pills.push(`<a class="pil" href="${esc(data.instagram.url)}" target="_blank" rel="noopener noreferrer">
+            pills.push(`<a class="pil" href="${esc(data.instagram.url)}" target="_blank" rel="noopener noreferrer" data-ga-event="public_cta_click" data-ga-section="lokasi" data-ga-action="instagram_click">
                 <span class="kwp-pil-badge" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                 </span>
@@ -222,7 +222,7 @@
               </a>`);
         }
         if (punya.tt) {
-            pills.push(`<a class="pil" href="${esc(data.tiktok.url)}" target="_blank" rel="noopener noreferrer">
+            pills.push(`<a class="pil" href="${esc(data.tiktok.url)}" target="_blank" rel="noopener noreferrer" data-ga-event="public_cta_click" data-ga-section="lokasi" data-ga-action="tiktok_click">
                 <span class="kwp-pil-badge" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
                 </span>
@@ -230,7 +230,7 @@
               </a>`);
         }
         if (punya.fb) {
-            pills.push(`<a class="pil" href="${esc(data.facebook.url)}" target="_blank" rel="noopener noreferrer">
+            pills.push(`<a class="pil" href="${esc(data.facebook.url)}" target="_blank" rel="noopener noreferrer" data-ga-event="public_cta_click" data-ga-section="lokasi" data-ga-action="facebook_click">
                 <span class="kwp-pil-badge" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M15.1055 7.97998C15.1055 11.915 11.9155 15.105 7.98047 15.105C4.04544 15.105 0.855469 11.915 0.855469 7.97998C0.855469 4.04495 4.04544 0.85498 7.98047 0.85498C11.9155 0.85498 15.1055 4.04495 15.1055 7.97998Z" stroke="currentColor" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.6743 9.43235H9.53811V14.5699H7.42626V9.43235H6.66056V7.67865H7.42626V7.48105C7.42626 6.63301 7.66914 5.99081 8.15491 5.55445C8.64068 5.10985 9.35286 4.88755 10.2915 4.88755C10.4479 4.88755 10.5632 4.89166 10.6373 4.8999V6.69065C10.2338 6.66595 9.94978 6.72358 9.78511 6.86355C9.62044 7.00351 9.53811 7.25463 9.53811 7.6169V7.67865H10.6743V9.43235Z" fill="currentColor"/></svg>
                 </span>
@@ -240,7 +240,7 @@
 
         // ── Tombol Buka di Maps ──
         const htmlMaps = punya.peta
-            ? `<a class="maps" href="${esc(data.tautan_peta)}" target="_blank" rel="noopener noreferrer">
+            ? `<a class="maps" href="${esc(data.tautan_peta)}" target="_blank" rel="noopener noreferrer" data-ga-event="public_cta_click" data-ga-section="lokasi" data-ga-action="maps_click">
                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                  <span>Buka di Maps</span>
                </a>`
@@ -290,6 +290,9 @@
             waBtn.href      = data.whatsapp_link;
             waBtn.target    = '_blank';
             waBtn.rel       = 'noopener noreferrer';
+            waBtn.dataset.gaEvent = 'public_cta_click';
+            waBtn.dataset.gaSection = 'lokasi';
+            waBtn.dataset.gaAction = 'whatsapp_float_click';
             waBtn.setAttribute('aria-label', 'Hubungi Kataji via WhatsApp');
             waBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>';
             document.body.appendChild(waBtn);

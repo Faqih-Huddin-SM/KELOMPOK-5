@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<?php require_once __DIR__ . '/../includes/analytics.php'; ?>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kataji Barbershop</title>
@@ -32,11 +34,11 @@
   <div class="slot" id="slotHeader"></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav class="menu" id="menu">
-    <a href="#beranda" class="on">Beranda</a>
-    <a href="#tentang">Tentang</a>
-    <a href="#barber">Barber Kami</a>
-    <a href="#layanan">Layanan &amp; Harga</a>
-    <a href="#lokasi">Lokasi &amp; Kontak</a>
+    <a href="#beranda" class="on" data-ga-event="public_navigation_click" data-ga-section="beranda" data-ga-action="header_nav">Beranda</a>
+    <a href="#tentang" data-ga-event="public_navigation_click" data-ga-section="tentang" data-ga-action="header_nav">Tentang</a>
+    <a href="#barber" data-ga-event="public_navigation_click" data-ga-section="barber" data-ga-action="header_nav">Barber Kami</a>
+    <a href="#layanan" data-ga-event="public_navigation_click" data-ga-section="layanan" data-ga-action="header_nav">Layanan &amp; Harga</a>
+    <a href="#lokasi" data-ga-event="public_navigation_click" data-ga-section="lokasi" data-ga-action="header_nav">Lokasi &amp; Kontak</a>
   </nav>
 </header>
 
@@ -130,7 +132,7 @@
           <svg class="ikons" fill="none" viewBox="25 2667 151 32" role="group" aria-label="Media sosial"><a href="#" aria-label="WhatsApp"><path d="M41.3998 2698.8C50.0154 2698.8 56.9998 2691.82 56.9998 2683.2C56.9998 2674.58 50.0154 2667.6 41.3998 2667.6C32.7842 2667.6 25.7998 2674.58 25.7998 2683.2C25.7998 2691.82 32.7842 2698.8 41.3998 2698.8Z" fill="#3B3DA8"/><path d="M39 2681.6C39 2684.6 42 2686.6 44 2686.4L44.4 2685L42.6 2684.2L41.8 2684.9C40.8 2684.4 40.2 2683.8 39.8 2682.8L40.5 2682L39.7 2680.2L39 2681.6Z" fill="white"/><path d="M36.2002 2688.6L37.2002 2685.6C36.5117 2684.43 36.2748 2683.04 36.534 2681.7C36.7931 2680.37 37.5305 2679.17 38.6082 2678.34C39.6858 2677.5 41.0299 2677.09 42.3888 2677.18C43.7478 2677.27 45.0285 2677.85 45.9914 2678.81C46.9543 2679.77 47.5334 2681.05 47.6202 2682.41C47.7071 2683.77 47.2958 2685.11 46.4633 2686.19C45.6308 2687.27 44.4342 2688.01 43.0974 2688.27C41.7605 2688.53 40.375 2688.29 39.2002 2687.6L36.2002 2688.6Z" stroke-width="1.3" stroke-linejoin="round" stroke="white"/></a><a href="#" aria-label="Instagram"><path d="M80.8998 2698.8C89.5154 2698.8 96.4998 2691.82 96.4998 2683.2C96.4998 2674.58 89.5154 2667.6 80.8998 2667.6C72.2842 2667.6 65.2998 2674.58 65.2998 2683.2C65.2998 2691.82 72.2842 2698.8 80.8998 2698.8Z" fill="#3B3DA8"/><path d="M78.8994 2678.2H82.8994C84.5563 2678.2 85.8994 2679.54 85.8994 2681.2V2685.2C85.8994 2686.86 84.5563 2688.2 82.8994 2688.2H78.8994C77.2426 2688.2 75.8994 2686.86 75.8994 2685.2V2681.2C75.8994 2679.54 77.2426 2678.2 78.8994 2678.2Z" stroke-width="1.3" stroke="white"/><path d="M84.0994 2680.7C84.486 2680.7 84.7994 2680.39 84.7994 2680C84.7994 2679.61 84.486 2679.3 84.0994 2679.3C83.7128 2679.3 83.3994 2679.61 83.3994 2680C83.3994 2680.39 83.7128 2680.7 84.0994 2680.7Z" fill="white"/><path d="M83.1996 2683.2C83.1996 2684.47 82.1699 2685.5 80.8996 2685.5C79.6294 2685.5 78.5996 2684.47 78.5996 2683.2C78.5996 2681.93 79.6294 2680.9 80.8996 2680.9C82.1699 2680.9 83.1996 2681.93 83.1996 2683.2Z" stroke-width="1.3" stroke="white"/></a><a href="#" aria-label="TikTok"><path d="M120.3 2698.8C128.916 2698.8 135.9 2691.82 135.9 2683.2C135.9 2674.58 128.916 2667.6 120.3 2667.6C111.685 2667.6 104.7 2674.58 104.7 2683.2C104.7 2691.82 111.685 2698.8 120.3 2698.8Z" fill="#3B3DA8"/><path d="M118.7 2683.1C118.185 2683.1 117.683 2683.25 117.255 2683.54C116.828 2683.82 116.494 2684.23 116.298 2684.7C116.101 2685.18 116.049 2685.7 116.15 2686.21C116.25 2686.71 116.498 2687.17 116.861 2687.54C117.225 2687.9 117.688 2688.15 118.192 2688.25C118.697 2688.35 119.22 2688.3 119.695 2688.1C120.17 2687.91 120.576 2687.57 120.861 2687.14C121.147 2686.72 121.3 2686.21 121.3 2685.7V2677.7C121.6 2679.8 122.9 2680.8 124.7 2680.8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></a><a href="#" aria-label="Facebook"><path d="M159.8 2698.8C168.416 2698.8 175.4 2691.82 175.4 2683.2C175.4 2674.58 168.416 2667.6 159.8 2667.6C151.185 2667.6 144.2 2674.58 144.2 2683.2C144.2 2691.82 151.185 2698.8 159.8 2698.8Z" fill="#3B3DA8"/><path d="M165.4 2683.2C165.4 2686.29 162.893 2688.8 159.8 2688.8C156.707 2688.8 154.2 2686.29 154.2 2683.2C154.2 2680.11 156.707 2677.6 159.8 2677.6C162.893 2677.6 165.4 2680.11 165.4 2683.2Z" stroke-width="1.3" stroke="white"/><path d="M159.4 2688.8V2682.8M159.4 2682.8H160.8M159.4 2682.8H157M159.4 2682.8V2681.2C159.4 2679.9 160 2679.6 160.8 2679.6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></a></svg></div>
       </div>
       <i class="gbar"></i>
-      <nav class="fql" aria-label="Quick Links"><h4>Quick Links</h4><a href="#beranda">Beranda</a><a href="#layanan">Layanan</a><a href="#tentang">Tentang Kami</a><a href="#lokasi">Kontak</a></nav>
+      <nav class="fql" aria-label="Quick Links"><h4>Quick Links</h4><a href="#beranda" data-ga-event="public_navigation_click" data-ga-section="beranda" data-ga-action="footer_nav">Beranda</a><a href="#layanan" data-ga-event="public_navigation_click" data-ga-section="layanan" data-ga-action="footer_nav">Layanan</a><a href="#tentang" data-ga-event="public_navigation_click" data-ga-section="tentang" data-ga-action="footer_nav">Tentang Kami</a><a href="#lokasi" data-ga-event="public_navigation_click" data-ga-section="lokasi" data-ga-action="footer_nav">Kontak</a></nav>
     </div>
   </div>
   <div class="foot-bar"><i class="gr"></i><small>&copy; 2026 Kataji Barbershop. All rights reserved.</small><i class="gr"></i></div>

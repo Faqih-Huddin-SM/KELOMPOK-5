@@ -6,6 +6,7 @@ if (!isset($_SERVER['REDIRECT_STATUS']) || (int) $_SERVER['REDIRECT_STATUS'] !==
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<?php require_once __DIR__ . '/../includes/analytics.php'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
